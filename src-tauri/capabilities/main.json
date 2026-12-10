@@ -3,5 +3,17 @@
   "identifier": "main",
   "description": "Main window: FoldRune's own typed commands only. No core, filesystem, shell, HTTP or dialog permissions.",
   "windows": ["main"],
-  "permissions": ["allow-app-info", "allow-normalize-recipe", "allow-ui-ready"]
+  "permissions": [
+    "allow-app-info",
+    "allow-ui-ready",
+    "allow-render-preview",
+    "allow-search-icons",
+    "allow-icon-sheet",
+    "allow-import-emblem",
+    "allow-pick-folders",
+    "allow-list-folders",
+    "allow-remove-folder",
+    "allow-apply-recipe",
+    "allow-undo-folders"
+  ]
 }

@@ -10,7 +10,7 @@ this file and referenced by id. Where a package ships no license file, its
 declared SPDX expression applies and the standard text for that license is
 among the reproduced texts.
 
-Packages: 250. Distinct license texts: 149.
+Packages: 276. Distinct license texts: 166.
 
 PACKAGES
 --------
@@ -44,6 +44,16 @@ anyhow 1.0.105 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/dtolnay/anyhow
   Texts: LICENSE-APACHE [85ad950cce87], LICENSE-MIT [30fefc3a7d6a]
+
+arrayref 0.3.9 (crates.io)
+  License: BSD-2-Clause
+  Source: https://github.com/droundy/arrayref
+  Texts: LICENSE [112d1beb5fcb]
+
+arrayvec 0.7.9 (crates.io)
+  License: MIT OR Apache-2.0
+  Source: https://github.com/bluss/arrayvec
+  Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [92c666480f81]
 
 autocfg 1.5.1 (crates.io)
   License: Apache-2.0 OR MIT
@@ -89,6 +99,11 @@ bs58 0.5.1 (crates.io)
   License: MIT/Apache-2.0
   Source: https://github.com/Nullus157/bs58-rs
   Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [67047503c71f]
+
+bytemuck 1.25.2 (crates.io)
+  License: Zlib OR Apache-2.0 OR MIT
+  Source: https://github.com/Lokathor/bytemuck
+  Texts: LICENSE-APACHE [0e3cbff251c1], LICENSE-MIT [dfbd1c2a36dc], LICENSE-ZLIB [943f36fd309f]
 
 byteorder 1.5.1 (crates.io)
   License: Unlicense OR MIT
@@ -205,6 +220,11 @@ darling_macro 0.24.1 (crates.io)
   Source: https://github.com/TedDriggs/darling
   Texts: LICENSE [cc8f3c8ab396]
 
+data-url 0.3.2 (crates.io)
+  License: MIT OR Apache-2.0
+  Source: https://github.com/servo/rust-url
+  Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [7a8093fb4a93]
+
 deranged 0.5.9 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/jhpratt/deranged
@@ -285,6 +305,11 @@ erased-serde 0.4.11 (crates.io)
   Source: https://github.com/dtolnay/erased-serde
   Texts: LICENSE-APACHE [85ad950cce87], LICENSE-MIT [30fefc3a7d6a]
 
+euclid 0.22.14 (crates.io)
+  License: MIT OR Apache-2.0
+  Source: https://github.com/servo/euclid
+  Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [3bfacc197ff2]
+
 fastrand 2.5.0 (crates.io)
   License: Apache-2.0 OR MIT
   Source: https://github.com/smol-rs/fastrand
@@ -295,6 +320,31 @@ fdeflate 0.3.7 (crates.io)
   Source: https://github.com/image-rs/fdeflate
   Texts: LICENSE-APACHE [4bf96504d6e8], LICENSE-MIT [77949ead506e]
 
+fearless_simd 1.3.0 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/linebender/fearless_simd
+  Texts: LICENSE-APACHE [4bf96504d6e8], LICENSE-MIT [0e297345cbd9]
+
+filtra 0.1.1 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/LaurenzV/filtra
+  Texts: LICENSE-APACHE [4bf96504d6e8], LICENSE-MIT [17922069d268]
+
+filtra_core 0.1.1 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/LaurenzV/filtra
+  Texts: LICENSE-APACHE [4bf96504d6e8], LICENSE-MIT [17922069d268]
+
+filtra_kernels 0.1.1 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/LaurenzV/filtra
+  Texts: LICENSE-APACHE [4bf96504d6e8], LICENSE-MIT [17922069d268]
+
+filtra_types 0.1.1 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/LaurenzV/filtra
+  Texts: LICENSE-APACHE [4bf96504d6e8], LICENSE-MIT [17922069d268]
+
 find-msvc-tools 0.1.17 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/rust-lang/cc-rs
@@ -304,6 +354,11 @@ flate2 1.1.11 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/rust-lang/flate2-rs
   Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [1b7402ea003f]
+
+float-cmp 0.9.0 (crates.io)
+  License: MIT
+  Source: https://github.com/mikedilger/float-cmp
+  Texts: LICENSE [f0736819cfc3]
 
 fnv 1.0.7 (crates.io)
   License: Apache-2.0 / MIT
@@ -425,6 +480,11 @@ idna_adapter 1.2.2 (crates.io)
   Source: https://github.com/hsivonen/idna_adapter
   Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [0d8a0aecbcba]
 
+imagesize 0.15.0 (crates.io)
+  License: MIT
+  Source: https://github.com/Roughsketch/imagesize
+  Texts: LICENSE [46404bc95dfc]
+
 indexmap 1.9.3 (crates.io)
   License: Apache-2.0 OR MIT
   Source: https://github.com/bluss/indexmap
@@ -500,6 +560,11 @@ keyboard-types 0.8.3 (crates.io)
   Source: https://github.com/rust-windowing/keyboard-types
   Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [31dbbab009f1]
 
+kurbo 0.13.1 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/linebender/kurbo
+  Texts: LICENSE-APACHE [283ea6cc2997], LICENSE-MIT [0e297345cbd9]
+
 libc 0.2.191 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/rust-lang/libc
@@ -519,6 +584,11 @@ log 0.4.35 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/rust-lang/log
   Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [14435fbcd271]
+
+Lucide icons (lucide-static) 1.89.0 (bundled icons)
+  License: ISC
+  Source: https://github.com/lucide-icons/lucide
+  Texts: lucide.LICENSE [ee35498e6684]
 
 markup5ever 0.40.0 (crates.io)
   License: MIT OR Apache-2.0
@@ -620,6 +690,11 @@ phf_shared 0.14.0 (crates.io)
   Source: https://github.com/rust-phf/rust-phf
   Texts: LICENSE [ec5d7c323662]
 
+pico-args 0.5.0 (crates.io)
+  License: MIT
+  Source: https://github.com/RazrFalcon/pico-args
+  Texts: LICENSE [426cb3e489bc]
+
 pin-project-lite 0.2.19 (crates.io)
   License: Apache-2.0 OR MIT
   Source: https://github.com/taiki-e/pin-project-lite
@@ -634,6 +709,11 @@ png 0.18.1 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/image-rs/image-png
   Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [80cdd90699e4]
+
+polycool 0.4.0 (crates.io)
+  License: MIT OR Apache-2.0
+  Source: https://github.com/linebender/kurbo
+  Texts: LICENSE-APACHE [283ea6cc2997], LICENSE-MIT [0e297345cbd9]
 
 potential_utf 0.1.6 (crates.io)
   License: Unicode-3.0
@@ -704,6 +784,26 @@ regex-syntax 0.8.12 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/rust-lang/regex
   Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [14435fbcd271]
+
+resvg 0.51.0 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/linebender/resvg
+  Texts: LICENSE-APACHE [4bf96504d6e8], LICENSE-MIT [bf23df5f4fa1]
+
+rfd 0.18.0 (crates.io)
+  License: MIT
+  Source: https://github.com/PolyMeilex/rfd
+  Texts: LICENSE [1a6dd9555214]
+
+rgb 0.8.53 (crates.io)
+  License: MIT
+  Source: https://github.com/kornelski/rust-rgb
+  Texts: LICENSE [c7d50fa44b04]
+
+roxmltree 0.21.2 (crates.io)
+  License: MIT OR Apache-2.0
+  Source: https://github.com/RazrFalcon/roxmltree
+  Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [92f2a160c78f]
 
 rustc_version 0.4.1 (crates.io)
   License: MIT OR Apache-2.0
@@ -840,6 +940,11 @@ simd-adler32 0.3.10 (crates.io)
   Source: https://github.com/mcountryman/simd-adler32
   Texts: LICENSE.md [627eff66d6c4]
 
+simplecss 0.2.2 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/linebender/simplecss
+  Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [c1ecaa7721a2]
+
 siphasher 1.0.4 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/jedisct1/rust-siphash
@@ -870,6 +975,11 @@ static_vcruntime 3.0.0 (crates.io)
   Source: https://github.com/ChrisDenton/static_vcruntime
   Texts: LICENSE [c0fb98161c4f], LICENSE-APACHE [0e3cbff251c1], LICENSE-MIT [fdbaaf920cb3], LICENSE-ZLIB [0eec7daefad9]
 
+strict-num 0.1.1 (crates.io)
+  License: MIT
+  Source: https://github.com/RazrFalcon/strict-num
+  Texts: LICENSE [d6629d8c4e7d]
+
 string_cache 0.11.0 (crates.io)
   License: MIT OR Apache-2.0
   Source: https://github.com/servo/string-cache
@@ -884,6 +994,11 @@ strsim 0.11.1 (crates.io)
   License: MIT
   Source: https://github.com/rapidfuzz/strsim-rs
   Texts: LICENSE [8fd8980cab89]
+
+svgtypes 0.16.2 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/linebender/svgtypes
+  Texts: LICENSE-APACHE [954f335b8baf], LICENSE-MIT [0b3a181cccee]
 
 syn 2.0.119 (crates.io)
   License: MIT OR Apache-2.0
@@ -975,6 +1090,16 @@ time-macros 0.2.32 (crates.io)
   Source: https://github.com/time-rs/time
   Texts: LICENSE-Apache [4bf96504d6e8], LICENSE-MIT [7fdbca77dec6]
 
+tiny-skia 0.12.0 (crates.io)
+  License: BSD-3-Clause
+  Source: https://github.com/linebender/tiny-skia
+  Texts: LICENSE [b6300e2c10f1]
+
+tiny-skia-path 0.12.0 (crates.io)
+  License: BSD-3-Clause
+  Source: https://github.com/linebender/tiny-skia/tree/master/path
+  Texts: LICENSE [b6300e2c10f1]
+
 tinystr 0.8.5 (crates.io)
   License: Unicode-3.0
   Source: https://github.com/unicode-org/icu4x
@@ -1054,6 +1179,11 @@ urlpattern 0.6.0 (crates.io)
   License: MIT
   Source: https://github.com/denoland/rust-urlpattern
   Texts: LICENSE [f2459c4b106b]
+
+usvg 0.51.0 (crates.io)
+  License: Apache-2.0 OR MIT
+  Source: https://github.com/linebender/resvg
+  Texts: LICENSE-APACHE [4bf96504d6e8], LICENSE-MIT [bf23df5f4fa1]
 
 utf_types 1.0.0 (crates.io)
   License: Apache-2.0 OR MIT
@@ -1320,9 +1450,59 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+===== [0b3a181cccee] =====
+
+Copyright (c) 2018 Yevhenii Reizner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
 ===== [0d8a0aecbcba] =====
 
 Copyright (c) The rust-url developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+===== [0e297345cbd9] =====
+
+Copyright (c) 2018 Raph Levien
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -1425,6 +1605,35 @@ Permission is granted to anyone to use this software for any purpose, including 
 2. Altered source versions must be plainly marked as such, and must not be misrepresented as being the original software.
 
 3. This notice may not be removed or altered from any source distribution.
+
+===== [112d1beb5fcb] =====
+
+Copyright (c) 2015 David Roundy <roundyd@physics.oregonstate.edu>
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the
+   distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ===== [11cd7e6caed4] =====
 
@@ -1533,6 +1742,34 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
+===== [17922069d268] =====
+
+Copyright 2026 the filtra Authors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
 ===== [1847e0e06981] =====
 
 MIT License
@@ -1606,6 +1843,30 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+===== [1a6dd9555214] =====
+
+MIT License
+
+Copyright (c) 2022 Bartłomiej Maryńczak
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ===== [1a7d409d5142] =====
 
@@ -2691,6 +2952,28 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+===== [426cb3e489bc] =====
+
+Copyright (c) 2019 Yevhenii Reizner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
 ===== [42d8a095dbff] =====
 
 Copyright (c) 2015 Jonathan Reem
@@ -2750,6 +3033,30 @@ DEALINGS IN THE SOFTWARE.
 ===== [4498464c2864] =====
 
 Copyright (c) Individual contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===== [46404bc95dfc] =====
+
+MIT License
+
+Copyright (c) 2017 Maiddog
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -6200,6 +6507,58 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+===== [92c666480f81] =====
+
+Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+===== [92f2a160c78f] =====
+
+The MIT License (MIT)
+
+Copyright (c) 2018 Yevhenii Reizner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ===== [943f36fd309f] =====
 
 Copyright (c) 2019 Daniel "Lokathor" Gee.
@@ -7191,6 +7550,39 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
+===== [b6300e2c10f1] =====
+
+Copyright (c) 2011 Google Inc. All rights reserved.
+Copyright (c) 2020 Yevhenii Reizner All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+  * Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
 ===== [b7bb0c98ad20] =====
 
 Apache License
@@ -7471,6 +7863,34 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+===== [bf23df5f4fa1] =====
+
+Copyright 2017 the Resvg Authors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
 ===== [c0fb98161c4f] =====
 
 MIT OR Apache-2.0 OR Zlib
@@ -7502,6 +7922,30 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+===== [c1ecaa7721a2] =====
+
+The MIT License (MIT)
+
+Copyright (c) 2018 Reizner Evgeniy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ===== [c48b7333c00b] =====
 
@@ -7930,6 +8374,30 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
   This Source Code Form is "Incompatible With Secondary Licenses", as
   defined by the Mozilla Public License, v. 2.0.
+
+===== [c7d50fa44b04] =====
+
+MIT License
+
+Copyright (c) 2019 Kornel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ===== [c804065b0956] =====
 
@@ -9201,6 +9669,28 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
+===== [d6629d8c4e7d] =====
+
+Copyright (c) 2022 Yevhenii Reizner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
 ===== [d9ba37d9bbdf] =====
 
 Copyright (c) 2015 Igor Shaula
@@ -9282,6 +9772,18 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+===== [dfbd1c2a36dc] =====
+
+MIT License
+
+Copyright (c) 2019 Daniel "Lokathor" Gee.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice (including the next paragraph) shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ===== [e07664cb9e31] =====
 
@@ -9834,6 +10336,74 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+===== [ee35498e6684] =====
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===== [f0736819cfc3] =====
+
+Copyright (c) 2014-2020 Optimal Computing (NZ) Ltd
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
 
 ===== [f2459c4b106b] =====
 

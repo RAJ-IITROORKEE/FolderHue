@@ -30,3 +30,34 @@ The samples are bimodal (about 560-650 ms and about 1200-1600 ms), which points 
 An earlier run of the same script is discarded: it used `requestAnimationFrame` for the ready signal, which stalls when the window is covered (one run never signalled, outliers up to 7177 ms), and its process-tree walk once followed a recycled process ID into unrelated processes. Both were fixed before the run above. Idle memory in that earlier run was 87.6 MiB.
 
 **Next measurements:** startup on an idle machine and after reboot; installed size on disk; effect of trimming Tauri features, a lighter UI runtime than React DOM, and release-profile variants.
+
+## 2026-12-10 — v0.1.0 (rendering, icon library, apply/undo)
+
+Same machine, method and caveats as the baseline above: the owner's PC in active use (a video player and a
+browser were in the foreground), warm starts only, single idle-memory sample. Build:
+`npm run tauri -- build --bundles nsis -- --locked`. Tool: `scripts/measure-baseline.ps1 -Runs 20 -IdleSeconds 30`.
+Startup now includes the first search and thumbnail-sheet request being issued, but the ready signal is still
+the first committed render.
+
+| Metric | Result | Target | Status |
+|---|---|---|---|
+| NSIS installer (`FoldRune_0.1.0_x64-setup.exe`) | 2,328,291 bytes (2.22 MiB) | <= 10 MiB | passes |
+| Release executable | 8,835,072 bytes (8.43 MiB) | <= 25 MiB installed | passes |
+| Warm startup, 20 runs | median 491 ms, p95 3268 ms, min 430 ms, max 6800 ms | median <= 500 ms, p95 <= 900 ms | median passes, p95 fails |
+| Idle private working set, 7 processes | 99.4 MiB (app 4.5 MiB, WebView2 94.9 MiB) | <= 150 MiB | passes |
+| Idle private bytes (commit) | 156.7 MiB | (context) | - |
+| Processes left 2 s after exit | 0 in 19 runs, 6 in one run | 0 | **needs follow-up** |
+
+Startup samples (ms): 529, 3268, 614, 533, 701, 467, 525, 430, 450, 447, 446, 475, 491, 490, 490, 496, 484, 546, 609, 6800.
+
+Notes:
+- The median improved from 1317 ms to 491 ms without a startup change in the app, so the difference is
+  mostly the machine's load between the two sessions. The two outliers (3.3 s and 6.8 s) are why p95 fails.
+- In one run (the 6.8 s one) the app's WebView2 child processes were still present 2 s after the window was
+  closed. Whether they exit shortly afterwards was not checked; this must be verified before claiming
+  "no processes after exit".
+- The executable grew by 2.4 MiB: the SVG renderer and the embedded icon catalog (787 KB of text).
+
+Rendering times were only observed in an unoptimized debug build (256 px preview about 40 ms, full icon about
+60-90 ms, 54-icon sheet about 256 ms) and are **not** benchmark results; release-build render benchmarks are
+still to be done.

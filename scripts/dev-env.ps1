@@ -49,3 +49,6 @@ $env:TMP = $env:TEMP
 # WebView2 profile data for development runs and measurements stays in the
 # workspace instead of the user profile.
 $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $root '.local\webview2'
+
+# FoldRune's own data (undo journal) for development runs.
+$env:FOLDRUNE_DATA_DIR = Join-Path $root '.local\appdata'

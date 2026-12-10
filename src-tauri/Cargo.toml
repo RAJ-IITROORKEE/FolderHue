@@ -4,15 +4,21 @@ description = "FoldRune desktop shell: thin Tauri bridge over the Rust core."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 publish.workspace = true
 
-# Tauri default features are kept for the first baseline measurement.
-# Audit with `cargo tree -e features` and trim before Phase 2 (PERFORMANCE.md).
+# Tauri default features are kept for now.
+# Audit with `cargo tree -e features` and trim (PERFORMANCE.md).
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
 foldrune-core = { path = "../crates/foldrune-core" }
+foldrune-library = { path = "../crates/foldrune-library" }
+foldrune-platform = { path = "../crates/foldrune-platform" }
+foldrune-render = { path = "../crates/foldrune-render" }
+# Native folder and file pickers, opened from Rust only.
+rfd = { version = "0.18", default-features = false }
 serde.workspace = true
 tauri = { version = "2", features = [] }
 

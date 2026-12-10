@@ -4,7 +4,8 @@
 //     node scripts/collect-licenses.mjs
 //
 // Sources: `cargo metadata` for the Windows MSVC target (offline, from the
-// workspace-local cargo registry) and the npm packages bundled into the UI.
+// workspace-local cargo registry), the npm packages bundled into the UI and
+// the icon collections embedded from assets/icons.
 // Identical license texts are stored once and referenced by a short id.
 
 import { execFileSync } from "node:child_process";
@@ -87,7 +88,26 @@ function npmPackages() {
   });
 }
 
-const packages = [...rustPackages(), ...npmPackages()].sort(
+/** Icon collections embedded in the application (see scripts/build-icon-catalog.mjs). */
+function iconCollections() {
+  const directory = join("assets", "icons");
+  return readdirSync(directory)
+    .filter((fileName) => fileName.endsWith(".SOURCE.json"))
+    .map((fileName) => {
+      const source = JSON.parse(readFileSync(join(directory, fileName), "utf8"));
+      const licenseFile = `${source.collection}.LICENSE`;
+      return {
+        ecosystem: "bundled icons",
+        name: `${source.title} icons (${source.package})`,
+        version: source.version,
+        license: source.license ?? "UNKNOWN",
+        repository: source.upstream ?? "",
+        files: [{ file: licenseFile, id: registerText(readFileSync(join(directory, licenseFile), "utf8")) }],
+      };
+    });
+}
+
+const packages = [...rustPackages(), ...npmPackages(), ...iconCollections()].sort(
   (left, right) => left.name.localeCompare(right.name) || left.version.localeCompare(right.version),
 );
 

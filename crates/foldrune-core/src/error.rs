@@ -13,6 +13,12 @@ pub enum RecipeError {
 
     #[error("invalid template id; expected 1-32 lowercase letters, digits or hyphens, starting with a letter")]
     InvalidTemplateId,
+
+    #[error("invalid icon reference")]
+    InvalidEmblemSource,
+
+    #[error("icon position or size is out of range")]
+    InvalidEmblemPlacement,
 }
 
 impl RecipeError {
@@ -23,6 +29,8 @@ impl RecipeError {
             Self::UnsupportedSchemaVersion { .. } => "unsupported_schema_version",
             Self::InvalidColor => "invalid_color",
             Self::InvalidTemplateId => "invalid_template_id",
+            Self::InvalidEmblemSource => "invalid_emblem_source",
+            Self::InvalidEmblemPlacement => "invalid_emblem_placement",
         }
     }
 }

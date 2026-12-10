@@ -1,28 +1,50 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { App } from "./App";
-import { getAppInfo, normalizeRecipe, type RecipeInput, type StyleRecipe } from "./ipc";
+import * as ipc from "./ipc";
+import type { FolderView, Recipe } from "./ipc";
 
 // The backend is mocked: these tests cover UI behavior only, never Rust
-// validation or anything about Windows Explorer.
+// validation, rendering or anything about Windows Explorer.
 vi.mock("./ipc", async (importOriginal) => {
   const original = await importOriginal<typeof import("./ipc")>();
   return {
     ...original,
     getAppInfo: vi.fn(),
-    normalizeRecipe: vi.fn(),
+    renderPreview: vi.fn(),
+    renderIconSheet: vi.fn(),
+    searchIcons: vi.fn(),
+    importEmblem: vi.fn(),
+    pickFolders: vi.fn(),
+    listFolders: vi.fn(),
+    removeFolder: vi.fn(),
+    applyRecipe: vi.fn(),
+    undoFolders: vi.fn(),
+    releaseImageUrl: vi.fn(),
   };
 });
 
-function echoRecipe(input: RecipeInput): Promise<StyleRecipe> {
-  return Promise.resolve({ ...input, primaryColor: input.primaryColor.toLowerCase() });
+const mocked = vi.mocked(ipc);
+
+const PHOTOS: FolderView = { id: 7, name: "Photos", path: "D:\\Sandbox\\Photos", customized: false };
+
+function lastRecipe(): Recipe | undefined {
+  return mocked.renderPreview.mock.calls.at(-1)?.[0];
 }
 
 describe("App", () => {
   beforeEach(() => {
-    vi.mocked(getAppInfo).mockResolvedValue({ name: "FoldRune", version: "0.0.1" });
-    vi.mocked(normalizeRecipe).mockImplementation(echoRecipe);
+    mocked.getAppInfo.mockResolvedValue({
+      name: "FoldRune",
+      version: "0.0.1",
+      templates: ["classic", "sharp", "pocket"],
+      collections: [{ id: "lucide", title: "Lucide", license: "ISC", sourceUrl: "https://example.invalid" }],
+    });
+    mocked.renderPreview.mockImplementation((_recipe, size) => Promise.resolve(`blob:preview-${size}`));
+    mocked.renderIconSheet.mockResolvedValue("blob:sheet");
+    mocked.searchIcons.mockResolvedValue({ total: 2, names: ["star", "folder-heart"] });
+    mocked.listFolders.mockResolvedValue([]);
   });
 
   afterEach(() => {
@@ -30,65 +52,88 @@ describe("App", () => {
     vi.resetAllMocks();
   });
 
-  it("shows the placeholder preview with backend-normalized colors", async () => {
+  it("shows the rendered preview and the version", async () => {
     render(<App />);
 
-    const preview = await screen.findByRole("img");
-    expect(preview.getAttribute("aria-label")).toContain("#10b981");
+    const preview = await screen.findByAltText("Folder icon preview");
+    expect(preview.getAttribute("src")).toBe("blob:preview-256");
     expect(await screen.findByText("v0.0.1")).toBeTruthy();
+    expect(lastRecipe()).toMatchObject({ templateId: "classic", emblem: null });
   });
 
-  it("sends edited colors to the backend", async () => {
+  it("re-renders with the chosen template and library icon", async () => {
     render(<App />);
-    await screen.findByRole("img");
+    await screen.findByAltText("Folder icon preview");
 
-    fireEvent.change(screen.getByLabelText("Primary color"), { target: { value: "#FF0000" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Pocket" }));
+    fireEvent.click(await screen.findByRole("button", { name: "star" }));
 
-    expect(await screen.findByText("#ff0000 / #047857")).toBeTruthy();
-    expect(vi.mocked(normalizeRecipe)).toHaveBeenLastCalledWith({
-      schemaVersion: 1,
-      templateId: "classic",
-      primaryColor: "#FF0000",
-      accentColor: "#047857",
+    await waitFor(() => {
+      expect(lastRecipe()).toMatchObject({
+        templateId: "pocket",
+        emblem: { source: { kind: "library", collection: "lucide", name: "star" } },
+      });
     });
+    expect(screen.getByText("Selected: star")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "No icon" }));
+    await waitFor(() => expect(lastRecipe()?.emblem).toBeNull());
   });
 
-  it("shows the backend error and keeps the last valid preview", async () => {
+  it("searches the library with the typed query", async () => {
     render(<App />);
-    await screen.findByRole("img");
+    await screen.findByRole("button", { name: "star" });
 
-    vi.mocked(normalizeRecipe).mockRejectedValue({
-      code: "invalid_color",
-      message: "invalid color; expected #RGB or #RRGGBB",
-    });
-    fireEvent.change(screen.getByLabelText("Primary color"), { target: { value: "#zz" } });
+    fireEvent.change(screen.getByLabelText("Search icons"), { target: { value: "heart" } });
 
-    expect(await screen.findByText("invalid color; expected #RGB or #RRGGBB")).toBeTruthy();
-    expect(screen.getByRole("img").getAttribute("aria-label")).toContain("#10b981");
+    await waitFor(() => expect(mocked.searchIcons).toHaveBeenLastCalledWith("heart", 0, 54));
   });
 
-  it("ignores a stale response that arrives after a newer one", async () => {
-    let resolveStale: (recipe: StyleRecipe) => void = () => undefined;
-    const staleResponse = new Promise<StyleRecipe>((resolve) => {
-      resolveStale = resolve;
-    });
-
+  it("keeps apply disabled until a folder is listed, then applies and reports", async () => {
+    mocked.pickFolders.mockResolvedValue({ folders: [PHOTOS], rejected: ["Windows: system folders are not supported"] });
+    mocked.applyRecipe.mockResolvedValue([{ id: 7, ok: true, message: "Icon applied." }]);
     render(<App />);
-    await screen.findByRole("img");
+    await screen.findByAltText("Folder icon preview");
 
-    vi.mocked(normalizeRecipe).mockReturnValueOnce(staleResponse);
-    fireEvent.change(screen.getByLabelText("Primary color"), { target: { value: "#111111" } });
-    fireEvent.change(screen.getByLabelText("Primary color"), { target: { value: "#222222" } });
-    expect(await screen.findByText("#222222 / #047857")).toBeTruthy();
+    const applyButton = screen.getByRole("button", { name: "Apply to 0 folders" });
+    expect(applyButton.hasAttribute("disabled")).toBe(true);
 
-    resolveStale({
-      schemaVersion: 1,
-      templateId: "classic",
-      primaryColor: "#111111",
-      accentColor: "#047857",
-    });
-    await Promise.resolve();
+    fireEvent.click(screen.getByRole("button", { name: "Add folders…" }));
+    expect(await screen.findByText("Photos")).toBeTruthy();
+    expect(screen.getByText("Not added: Windows: system folders are not supported")).toBeTruthy();
 
-    expect(screen.getByText("#222222 / #047857")).toBeTruthy();
+    mocked.listFolders.mockResolvedValue([{ ...PHOTOS, customized: true }]);
+    fireEvent.click(screen.getByRole("button", { name: "Apply to 1 folder" }));
+
+    expect(await screen.findByText("Icon applied to 1 folder.")).toBeTruthy();
+    expect(mocked.applyRecipe).toHaveBeenCalledWith(expect.objectContaining({ templateId: "classic" }), [7]);
+    expect(await screen.findByText("FoldRune icon")).toBeTruthy();
+    expect(screen.getByText("Icon applied.")).toBeTruthy();
+  });
+
+  it("shows per-folder failures and backend errors", async () => {
+    mocked.listFolders.mockResolvedValue([PHOTOS]);
+    mocked.undoFolders.mockResolvedValue([{ id: 7, ok: false, message: "The folder could not be changed." }]);
+    render(<App />);
+    expect(await screen.findByText("Photos")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove FoldRune icon" }));
+    expect(await screen.findByText("0 done, 1 failed. See the folder list.")).toBeTruthy();
+    expect(screen.getByText("The folder could not be changed.")).toBeTruthy();
+
+    mocked.applyRecipe.mockRejectedValue({ code: "emblem_missing", message: "the recipe uses an icon that is not available" });
+    fireEvent.click(screen.getByRole("button", { name: "Apply to 1 folder" }));
+    expect(await screen.findByText("the recipe uses an icon that is not available")).toBeTruthy();
+  });
+
+  it("uses an imported image as the icon", async () => {
+    mocked.importEmblem.mockResolvedValue({ id: 3, name: "logo.svg" });
+    render(<App />);
+    await screen.findByAltText("Folder icon preview");
+
+    fireEvent.click(screen.getByRole("button", { name: "Import SVG or PNG…" }));
+
+    expect(await screen.findByText("Selected: logo.svg")).toBeTruthy();
+    await waitFor(() => expect(lastRecipe()?.emblem?.source).toEqual({ kind: "custom", id: 3 }));
   });
 });

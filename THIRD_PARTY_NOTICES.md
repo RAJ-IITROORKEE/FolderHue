@@ -26,3 +26,26 @@ Exact versions are pinned in `Cargo.lock` and `package-lock.json`. Licenses belo
 - Rust, Windows MSVC target: 246 crates, all from crates.io. Declared licenses: MIT and/or Apache-2.0 (majority), Unicode-3.0 (18), MPL-2.0 (5), BSD-3-Clause, Zlib, and dual options including Unlicense, 0BSD, CC0-1.0, MIT-0. Every expression is satisfiable within the D-012 allowlist. No copyleft beyond file-level MPL-2.0, no missing license fields, no git sources. Checked with `cargo metadata`; cargo-deny has not been run.
 - 36 crates have build scripts and 20 are procedural macros (listed by `cargo metadata`); all are well-known ecosystem crates pulled in by tauri/serde. Their code was not audited line by line.
 - npm: 236 packages in the lockfile, all from registry.npmjs.org. Licenses: MIT (204), Apache-2.0 OR MIT (13), ISC (8), Apache-2.0 (5), BSD-2-Clause (2), BSD-3-Clause (2), MIT-0 (1), CC-BY-4.0 (1, build-time browser data, not shipped). Only `esbuild` and `fsevents` declare install scripts; installs use `--ignore-scripts`, so neither ran (`fsevents` is macOS-only and not installed).
+
+## Dependency record (2026-12-10, v0.1.0)
+
+### Added direct dependencies
+| Package | Version | Source | License | Purpose | Shipped |
+|---|---|---|---|---|---|
+| resvg (with usvg 0.51.0, roxmltree 0.21.2) | 0.51.0 | crates.io | Apache-2.0 OR MIT | SVG parsing and rendering; default features off (no text, fonts or raster decoders) | yes |
+| tiny-skia | 0.12.0 | crates.io | BSD-3-Clause | rasterizer, PNG encode/decode | yes |
+| ico | 0.6.0 | crates.io | MIT | Windows icon encoding | yes |
+| rfd | 0.18.0 | crates.io | MIT | native folder and file pickers | yes |
+| windows-sys | 0.61.2 | crates.io | MIT OR Apache-2.0 | three Win32 calls (file attributes, shell notification) | yes |
+| lucide-static | 1.89.0 | registry.npmjs.org | ISC | source of the bundled icon catalog (dev dependency) | icons only |
+
+### Bundled icons
+- **Lucide** 1.89.0, ISC License, Copyright (c) 2026 Lucide Icons and Contributors. 2,505 icons taken unmodified
+  from the `lucide-static` package (SVG wrapper removed, whitespace collapsed) by `scripts/build-icon-catalog.mjs`.
+  License text: `assets/icons/lucide.LICENSE`; provenance and content hash: `assets/icons/lucide.SOURCE.json`.
+  One icon is excluded by the brand filter (listed in the provenance file).
+
+### Transitive review
+- Rust, Windows MSVC target: 271 crates, all from crates.io, every declared license expression satisfiable
+  within the D-012 allowlist (checked from `cargo metadata`; cargo-deny still not run).
+- `THIRD_PARTY_LICENSES.txt` regenerated: 276 entries, 166 distinct license texts, including the Lucide license.

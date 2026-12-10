@@ -1,0 +1,15 @@
+{
+  "collection": "lucide",
+  "title": "Lucide",
+  "package": "lucide-static",
+  "version": "1.89.0",
+  "registry": "https://registry.npmjs.org/",
+  "upstream": "https://github.com/lucide-icons/lucide",
+  "license": "ISC",
+  "icons": 2505,
+  "excluded": [
+    "apple"
+  ],
+  "catalogSha256": "0c99008477a10d436379d125d7ec9384846c313f4f30ba26ba1657de1e2f2cf4",
+  "modifications": "SVG wrapper removed and whitespace collapsed; artwork unchanged."
+}

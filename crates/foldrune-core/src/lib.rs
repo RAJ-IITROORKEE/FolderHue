@@ -12,4 +12,7 @@ mod recipe;
 
 pub use color::Rgb;
 pub use error::RecipeError;
-pub use recipe::{RecipeInput, StyleRecipe, MAX_TEMPLATE_ID_LEN, SCHEMA_VERSION};
+pub use recipe::{
+    Emblem, EmblemInput, EmblemSource, RecipeInput, StyleRecipe, EMBLEM_SCALE_MIN,
+    MAX_ICON_NAME_LEN, MAX_TEMPLATE_ID_LEN, PERMILLE_MAX, SCHEMA_VERSION,
+};

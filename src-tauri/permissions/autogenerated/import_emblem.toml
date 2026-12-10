@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-import-emblem"
+description = "Enables the import_emblem command without any pre-configured scope."
+commands.allow = ["import_emblem"]
+
+[[permission]]
+identifier = "deny-import-emblem"
+description = "Denies the import_emblem command without any pre-configured scope."
+commands.deny = ["import_emblem"]
