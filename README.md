@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
-  <a href="https://github.com/RAJ-IITROORKEE/FoldRune/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/RAJ-IITROORKEE/FoldRune?include_prereleases&label=release"></a>
+  <a href="https://github.com/RAJ-IITROORKEE/FolderHue/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/RAJ-IITROORKEE/FolderHue?include_prereleases&label=release"></a>
   <img alt="Platform: Windows 11" src="https://img.shields.io/badge/platform-Windows%2011-0078D4.svg">
   <img alt="Status: early preview" src="https://img.shields.io/badge/status-early%20preview-orange.svg">
 </p>
@@ -87,7 +87,7 @@ can take a moment (or a refresh) to show.
 
 ## Install
 
-1. Download `FolderHue_<version>_x64-setup.exe` from the [Releases](https://github.com/RAJ-IITROORKEE/FoldRune/releases) page.
+1. Download `FolderHue_<version>_x64-setup.exe` from the [Releases](https://github.com/RAJ-IITROORKEE/FolderHue/releases) page.
 2. Run it. It installs for the current user only and does not need administrator rights.
 
 Notes:
@@ -114,8 +114,8 @@ Prerequisites (Windows 11 x64):
 - Git
 
 ```powershell
-git clone https://github.com/RAJ-IITROORKEE/FoldRune.git
-cd FoldRune
+git clone https://github.com/RAJ-IITROORKEE/FolderHue.git
+cd FolderHue
 
 # Optional: keep cargo, npm and temp files inside the repository for this session.
 . .\scripts\dev-env.ps1
@@ -164,7 +164,8 @@ Design rules that shape the code:
 
 ## Performance
 
-Targets are defined in [PERFORMANCE.md](PERFORMANCE.md). Measured on v0.2.0 (same code as v0.3.0 apart from the rename)
+Targets are defined in [PERFORMANCE.md](PERFORMANCE.md). Measured on v0.2.0; v0.3.0 differs only by the rename
+and the Explorer refresh fix and was not measured again
 (method and caveats in [docs/BENCHMARKS.md](docs/BENCHMARKS.md)):
 
 | Metric | Measured | Target |

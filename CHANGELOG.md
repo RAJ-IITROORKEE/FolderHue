@@ -4,9 +4,10 @@ All notable changes to FolderHue (called FoldRune before 0.3.0) are recorded her
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). Versions below 0.1.0 are previews without stability guarantees.
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-12-10
 
-Built and tested locally; not published yet.
+First public release that customizes folders. It includes everything listed under 0.1.0 and 0.2.0 below,
+which were local builds.
 
 ### Changed
 - **The product is now called FolderHue** (formerly FoldRune). The application, installer, right-click entry
@@ -89,5 +90,5 @@ First public preview. **Application shell only; it does not modify folders.**
 - Warm startup does not meet the 500 ms target yet.
 - The installer is not code-signed; Windows SmartScreen will warn.
 
-[0.1.0]: https://github.com/RAJ-IITROORKEE/FoldRune/compare/v0.0.1...HEAD
-[0.0.1]: https://github.com/RAJ-IITROORKEE/FoldRune/releases/tag/v0.0.1
+[0.3.0]: https://github.com/RAJ-IITROORKEE/FolderHue/releases/tag/v0.3.0
+[0.0.1]: https://github.com/RAJ-IITROORKEE/FolderHue/releases/tag/v0.0.1

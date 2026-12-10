@@ -52,7 +52,7 @@
     "copyright": "Copyright 2026 FolderHue contributors. Licensed under Apache-2.0.",
     "shortDescription": "Lightweight, local-first folder customization",
     "longDescription": "FolderHue gives folders their own color and icon. Local-first, no telemetry, no background services.",
-    "homepage": "https://github.com/RAJ-IITROORKEE/FoldRune",
+    "homepage": "https://github.com/RAJ-IITROORKEE/FolderHue",
     "licenseFile": "../LICENSE",
     "resources": {
       "../LICENSE": "LICENSE",
