@@ -1,3 +1,18 @@
+# Security policy
+
+## Reporting a vulnerability
+
+Please report security issues privately through GitHub's **Report a vulnerability** button on the repository's
+Security tab (private vulnerability reporting). Do not open a public issue and do not include exploit details
+in public discussions. FoldRune is pre-alpha; only the latest release is supported. You can expect an
+acknowledgement, an assessment, and a fix or mitigation plan for confirmed issues.
+
+In scope: the FoldRune application, its installer configuration and this repository's build scripts.
+Out of scope: vulnerabilities in the Microsoft Edge WebView2 Runtime or Windows itself (report those to Microsoft).
+
+The remainder of this document is the project's internal threat model and the isolation rules for AI-assisted
+development.
+
 # Threat model and owner-run isolation setup
 
 ## Vector / Claude development isolation
