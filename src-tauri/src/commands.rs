@@ -7,11 +7,11 @@ use std::io::Write;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
 
-use foldrune_core::{EmblemSource, RecipeError, RecipeInput, Rgb, StyleRecipe};
-use foldrune_library as library;
-use foldrune_platform::windows::UndoOutcome;
-use foldrune_platform::PlatformError;
-use foldrune_render::{self as render, Artwork, RenderError};
+use folderhue_core::{EmblemSource, RecipeError, RecipeInput, Rgb, StyleRecipe};
+use folderhue_library as library;
+use folderhue_platform::windows::UndoOutcome;
+use folderhue_platform::PlatformError;
+use folderhue_render::{self as render, Artwork, RenderError};
 use serde::{Deserialize, Serialize};
 use tauri::ipc::Response;
 use tauri::{State, WebviewWindow};
@@ -19,7 +19,7 @@ use tauri::{State, WebviewWindow};
 use crate::state::{AppState, FolderView, ImportedEmblem, MAX_FOLDERS};
 
 /// Name of the environment variable that enables the startup measurement line.
-const BENCH_ENV: &str = "FOLDRUNE_BENCH";
+const BENCH_ENV: &str = "FOLDERHUE_BENCH";
 /// Largest preview the UI may request.
 const MAX_PREVIEW_SIZE: u32 = 512;
 
@@ -152,7 +152,7 @@ pub struct FolderSelection {
 #[tauri::command]
 pub fn app_info() -> AppInfo {
     AppInfo {
-        name: "FoldRune",
+        name: "FolderHue",
         version: env!("CARGO_PKG_VERSION"),
         templates: &render::TEMPLATE_IDS,
         collections: library::collections()
@@ -168,7 +168,7 @@ pub fn app_info() -> AppInfo {
     }
 }
 
-/// Called once by the UI after its first rendered frame. When `FOLDRUNE_BENCH`
+/// Called once by the UI after its first rendered frame. When `FOLDERHUE_BENCH`
 /// is set, writes `ui_ready_ms=<n>` (time since `main` started) to stdout for
 /// `scripts/measure-baseline.ps1`. Otherwise it does nothing.
 #[tauri::command]
@@ -377,7 +377,7 @@ fn apply_to_folders(
         .collect())
 }
 
-/// Removes FoldRune's customization from each listed folder.
+/// Removes FolderHue's customization from each listed folder.
 #[tauri::command(async)]
 pub fn undo_folders(
     state: State<'_, AppState>,
@@ -423,11 +423,11 @@ fn undo_in_folders(state: &AppState, folder_ids: Vec<u32>) -> Result<Vec<FolderR
 
 fn undo_message(outcome: UndoOutcome) -> &'static str {
     match outcome {
-        UndoOutcome::Restored => "Restored to how it was before FoldRune.",
+        UndoOutcome::Restored => "Restored to how it was before FolderHue.",
         UndoOutcome::RemovedOwnedChanges => {
-            "FoldRune's icon was removed. Other changes made to this folder since were kept."
+            "FolderHue's icon was removed. Other changes made to this folder since were kept."
         }
-        UndoOutcome::NothingToUndo => "This folder has no FoldRune icon.",
+        UndoOutcome::NothingToUndo => "This folder has no FolderHue icon.",
     }
 }
 
@@ -456,8 +456,8 @@ mod tests {
 
     use std::path::{Path, PathBuf};
 
-    use foldrune_core::EmblemInput;
-    use foldrune_platform::windows::WindowsAdapter;
+    use folderhue_core::EmblemInput;
+    use folderhue_platform::windows::WindowsAdapter;
 
     fn sandbox(name: &str) -> PathBuf {
         let base = Path::new(env!("CARGO_MANIFEST_DIR")).join("../fixtures/sandbox");
@@ -473,7 +473,7 @@ mod tests {
 
     fn recipe(emblem: Option<EmblemInput>) -> RecipeInput {
         RecipeInput {
-            schema_version: foldrune_core::SCHEMA_VERSION,
+            schema_version: folderhue_core::SCHEMA_VERSION,
             template_id: "classic".to_owned(),
             primary_color: "#10b981".to_owned(),
             accent_color: "#047857".to_owned(),

@@ -4,8 +4,8 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
-use foldrune_platform::windows::{validate_folder, WindowsAdapter};
-use foldrune_platform::PlatformError;
+use folderhue_platform::windows::{validate_folder, WindowsAdapter};
+use folderhue_platform::PlatformError;
 use serde::Serialize;
 
 /// Most folders that can be listed at once.
@@ -22,7 +22,7 @@ pub struct FolderView {
     name: String,
     /// Full path, for display only. The UI cannot send paths back.
     path: String,
-    /// Whether the folder currently has a FoldRune icon.
+    /// Whether the folder currently has a FolderHue icon.
     customized: bool,
 }
 

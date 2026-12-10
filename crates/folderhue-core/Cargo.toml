@@ -1,6 +1,6 @@
 [package]
-name = "foldrune-core"
-description = "Pure FoldRune domain model: style recipes, validation and typed errors. No I/O."
+name = "folderhue-core"
+description = "Pure FolderHue domain model: style recipes, validation and typed errors. No I/O."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

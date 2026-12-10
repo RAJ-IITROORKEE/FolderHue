@@ -1,10 +1,10 @@
 ---
 name: Bug report
-about: Something in FoldRune does not work as described
+about: Something in FolderHue does not work as described
 labels: bug
 ---
 
-**FoldRune version**
+**FolderHue version**
 <!-- Shown in the window header, e.g. v0.0.1 -->
 
 **Windows version**

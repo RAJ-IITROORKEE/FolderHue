@@ -4,11 +4,11 @@
 //! section, key, comment, blank line, line ending and the file's encoding are
 //! kept exactly as they were.
 
-use crate::OWNED_PREFIX;
+use crate::{LEGACY_OWNED_PREFIX, OWNED_PREFIX};
 
 const SECTION: &str = ".ShellClassInfo";
 const ICON_RESOURCE: &str = "IconResource";
-/// Keys that select a folder icon; FoldRune replaces all of them with one
+/// Keys that select a folder icon; FolderHue replaces all of them with one
 /// `IconResource` line. The previous values stay in the undo journal.
 const ICON_KEYS: [&str; 3] = ["iconresource", "iconfile", "iconindex"];
 
@@ -158,7 +158,7 @@ impl IniDocument {
         removed
     }
 
-    /// The file name of a FoldRune-owned icon this document points at, if any.
+    /// The file name of a FolderHue-owned icon this document points at, if any.
     #[must_use]
     pub fn owned_icon(&self) -> Option<String> {
         let mut in_section = false;
@@ -191,18 +191,20 @@ impl IniDocument {
     }
 }
 
-/// Whether `name` is exactly the shape of an icon file FoldRune creates:
+/// Whether `name` is exactly the shape of an icon file FolderHue creates:
 /// the owned prefix, lowercase hex digits and `.ico`, with no path parts.
 #[must_use]
 pub fn is_owned_icon_name(name: &str) -> bool {
-    name.strip_prefix(OWNED_PREFIX)
-        .and_then(|rest| rest.strip_suffix(".ico"))
-        .is_some_and(|hex| {
-            (8..=32).contains(&hex.len())
-                && hex
-                    .bytes()
-                    .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
-        })
+    [OWNED_PREFIX, LEGACY_OWNED_PREFIX].iter().any(|prefix| {
+        name.strip_prefix(prefix)
+            .and_then(|rest| rest.strip_suffix(".ico"))
+            .is_some_and(|hex| {
+                (8..=32).contains(&hex.len())
+                    && hex
+                        .bytes()
+                        .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+            })
+    })
 }
 
 fn section_name(line: &str) -> Option<&str> {
@@ -231,7 +233,7 @@ fn value_of(line: &str) -> Option<&str> {
 mod tests {
     use super::*;
 
-    const ICON: &str = ".foldrune-0123456789ab.ico";
+    const ICON: &str = ".folderhue-0123456789ab.ico";
 
     fn utf16(text: &str) -> Vec<u8> {
         let mut bytes = UTF16_LE_BOM.to_vec();
@@ -247,7 +249,7 @@ mod tests {
         document.set_icon(ICON);
         assert_eq!(
             document.encode(),
-            b"[.ShellClassInfo]\r\nIconResource=.foldrune-0123456789ab.ico,0\r\n"
+            b"[.ShellClassInfo]\r\nIconResource=.folderhue-0123456789ab.ico,0\r\n"
         );
     }
 
@@ -256,7 +258,7 @@ mod tests {
         let original = b"; my comment\r\n[.ShellClassInfo]\r\nLocalizedResourceName=@%SystemRoot%\\system32\\shell32.dll,-21770\r\nIconFile=C:\\old.ico\r\nIconIndex=3\r\nInfoTip=Hello\r\n\r\n[ViewState]\r\nMode=\r\nIconResource=keep-me-other-section\r\n";
         let mut document = IniDocument::decode(original);
         document.set_icon(ICON);
-        let expected = b"; my comment\r\n[.ShellClassInfo]\r\nIconResource=.foldrune-0123456789ab.ico,0\r\nLocalizedResourceName=@%SystemRoot%\\system32\\shell32.dll,-21770\r\nInfoTip=Hello\r\n\r\n[ViewState]\r\nMode=\r\nIconResource=keep-me-other-section\r\n";
+        let expected = b"; my comment\r\n[.ShellClassInfo]\r\nIconResource=.folderhue-0123456789ab.ico,0\r\nLocalizedResourceName=@%SystemRoot%\\system32\\shell32.dll,-21770\r\nInfoTip=Hello\r\n\r\n[ViewState]\r\nMode=\r\nIconResource=keep-me-other-section\r\n";
         assert_eq!(
             String::from_utf8_lossy(&document.encode()),
             String::from_utf8_lossy(expected)
@@ -269,14 +271,14 @@ mod tests {
         document.set_icon(ICON);
         assert_eq!(
             document.encode(),
-            b"[ViewState]\r\nMode=1\r\n[.ShellClassInfo]\r\nIconResource=.foldrune-0123456789ab.ico,0\r\n"
+            b"[ViewState]\r\nMode=1\r\n[.ShellClassInfo]\r\nIconResource=.folderhue-0123456789ab.ico,0\r\n"
         );
 
         let mut header_only = IniDocument::decode(b"[.shellclassinfo]");
         header_only.set_icon(ICON);
         assert_eq!(
             header_only.encode(),
-            b"[.shellclassinfo]\r\nIconResource=.foldrune-0123456789ab.ico,0\r\n"
+            b"[.shellclassinfo]\r\nIconResource=.folderhue-0123456789ab.ico,0\r\n"
         );
     }
 
@@ -286,7 +288,7 @@ mod tests {
         document.set_icon(ICON);
         assert_eq!(
             document.encode(),
-            b"[.ShellClassInfo]\nIconResource=.foldrune-0123456789ab.ico,0\nInfoTip=x\n"
+            b"[.ShellClassInfo]\nIconResource=.folderhue-0123456789ab.ico,0\nInfoTip=x\n"
         );
     }
 
@@ -318,7 +320,7 @@ mod tests {
         document.set_icon(ICON);
         assert_eq!(
             document.encode(),
-            utf16("[.ShellClassInfo]\r\nIconResource=.foldrune-0123456789ab.ico,0\r\nInfoTip=日本\r\n")
+            utf16("[.ShellClassInfo]\r\nIconResource=.folderhue-0123456789ab.ico,0\r\nInfoTip=日本\r\n")
         );
     }
 
@@ -333,7 +335,7 @@ mod tests {
 
     #[test]
     fn remove_icon_only_removes_the_owned_line() {
-        let mut document = IniDocument::decode(b"[.ShellClassInfo]\r\nInfoTip=x\r\n[Other]\r\nIconResource=.foldrune-0123456789ab.ico,0\r\n");
+        let mut document = IniDocument::decode(b"[.ShellClassInfo]\r\nInfoTip=x\r\n[Other]\r\nIconResource=.folderhue-0123456789ab.ico,0\r\n");
         assert!(
             !document.remove_icon(ICON),
             "a line in another section is not ours"
@@ -344,7 +346,7 @@ mod tests {
         assert!(document.remove_icon(ICON));
         assert_eq!(
             document.encode(),
-            b"[.ShellClassInfo]\r\nInfoTip=x\r\n[Other]\r\nIconResource=.foldrune-0123456789ab.ico,0\r\n"
+            b"[.ShellClassInfo]\r\nInfoTip=x\r\n[Other]\r\nIconResource=.folderhue-0123456789ab.ico,0\r\n"
         );
         assert_eq!(document.owned_icon(), None);
 
@@ -362,17 +364,27 @@ mod tests {
     }
 
     #[test]
+    fn icons_from_before_the_rename_are_still_recognized() {
+        let legacy = ".foldrune-0123456789ab.ico";
+        assert!(is_owned_icon_name(legacy));
+        let document = IniDocument::decode(
+            b"[.ShellClassInfo]\r\nIconResource=.foldrune-0123456789ab.ico,0\r\n",
+        );
+        assert_eq!(document.owned_icon().as_deref(), Some(legacy));
+    }
+
+    #[test]
     fn owned_icon_names_are_strict() {
         assert!(is_owned_icon_name(ICON));
         for name in [
             "",
-            ".foldrune-.ico",
-            ".foldrune-xyz.ico",
-            ".foldrune-0123456789AB.ico",
-            ".foldrune-0123456789ab.ico.exe",
-            "..\\.foldrune-0123456789ab.ico",
-            ".foldrune-0123/456789ab.ico",
-            "foldrune-0123456789ab.ico",
+            ".folderhue-.ico",
+            ".folderhue-xyz.ico",
+            ".folderhue-0123456789AB.ico",
+            ".folderhue-0123456789ab.ico.exe",
+            "..\\.folderhue-0123456789ab.ico",
+            ".folderhue-0123/456789ab.ico",
+            "folderhue-0123456789ab.ico",
         ] {
             assert!(!is_owned_icon_name(name), "{name:?}");
         }

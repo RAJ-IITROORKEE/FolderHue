@@ -1,7 +1,7 @@
 //! Undo journal: one small JSON record per customized folder, plus a copy of
 //! the folder's original `desktop.ini` when it had one.
 //!
-//! Records live in FoldRune's own data directory, never inside user folders.
+//! Records live in FolderHue's own data directory, never inside user folders.
 //! They are written before a folder is changed, so an interrupted apply can
 //! still be undone.
 
@@ -17,23 +17,23 @@ const RECORD_VERSION: u32 = 1;
 /// A record larger than this is treated as corrupt.
 const MAX_RECORD_BYTES: u64 = 64 * 1024;
 
-/// What FoldRune changed in one folder and what was there before.
+/// What FolderHue changed in one folder and what was there before.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Record {
     version: u32,
-    /// The folder, as the path FoldRune was given.
+    /// The folder, as the path FolderHue was given.
     pub folder: String,
-    /// File name of the icon FoldRune created inside the folder.
+    /// File name of the icon FolderHue created inside the folder.
     pub icon_file: String,
     /// Hash of that icon's bytes.
     pub icon_hash: String,
-    /// Hash of the `desktop.ini` FoldRune wrote.
+    /// Hash of the `desktop.ini` FolderHue wrote.
     pub written_ini_hash: String,
-    /// Whether the folder had a `desktop.ini` before FoldRune's first change.
+    /// Whether the folder had a `desktop.ini` before FolderHue's first change.
     pub ini_existed: bool,
     /// Attributes of that original `desktop.ini`.
     pub original_ini_attributes: Option<u32>,
-    /// Attributes of the folder before FoldRune's first change.
+    /// Attributes of the folder before FolderHue's first change.
     pub original_folder_attributes: u32,
 }
 
@@ -89,7 +89,7 @@ impl Journal {
         Self { directory }
     }
 
-    /// Loads the record for a folder, if FoldRune has one.
+    /// Loads the record for a folder, if FolderHue has one.
     pub fn load(&self, folder: &Path) -> Result<Option<Record>, PlatformError> {
         let path = self.record_path(folder);
         let metadata = match fs::metadata(&path) {
@@ -127,6 +127,25 @@ impl Journal {
         let json = serde_json::to_vec_pretty(record).map_err(|_| PlatformError::JournalCorrupt)?;
         write_atomically(&self.record_path(folder), &json)?;
         Ok(())
+    }
+
+    /// Moves a folder's record (and backup) from another journal into this
+    /// one, unless this journal already has a record for the folder. Used to
+    /// take over undo records written under the product's former name.
+    pub fn adopt_from(&self, other: &Journal, folder: &Path) -> Result<(), PlatformError> {
+        if self.load(folder)?.is_some() {
+            return Ok(());
+        }
+        let Some(record) = other.load(folder)? else {
+            return Ok(());
+        };
+        let backup = if record.ini_existed {
+            Some(other.original_ini(folder)?)
+        } else {
+            None
+        };
+        self.save(folder, &record, backup.as_deref())?;
+        other.remove(folder)
     }
 
     /// The original `desktop.ini` bytes saved for a folder.
@@ -194,7 +213,7 @@ mod tests {
     fn record(folder: &Path) -> Record {
         Record::new(
             folder,
-            ".foldrune-0123456789ab.ico".to_owned(),
+            ".folderhue-0123456789ab.ico".to_owned(),
             "aaaa".to_owned(),
             "bbbb".to_owned(),
             Some(6),

@@ -1,5 +1,5 @@
 // Collects the license texts of every third-party package that can end up in
-// the FoldRune binary and writes THIRD_PARTY_LICENSES.txt for distribution.
+// the FolderHue binary and writes THIRD_PARTY_LICENSES.txt for distribution.
 //
 //     node scripts/collect-licenses.mjs
 //
@@ -125,10 +125,10 @@ const withoutText = packages.filter((entry) => entry.files.length === 0);
 const unknownLicense = packages.filter((entry) => entry.license === "UNKNOWN");
 
 const lines = [
-  "FoldRune third-party licenses",
+  "FolderHue third-party licenses",
   "=============================",
   "",
-  "FoldRune itself is licensed under the Apache License, Version 2.0 (see LICENSE).",
+  "FolderHue itself is licensed under the Apache License, Version 2.0 (see LICENSE).",
   "It is built from the third-party packages listed below, each under its own",
   "license. This list covers every package resolved for the Windows x64 build,",
   "including build-time-only packages, so it is a superset of what is shipped.",

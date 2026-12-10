@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Original FoldRune application icon source. Apache-2.0. -->
+<!-- FolderHue logo: a folder holding a hue ring. Original artwork for this project, Apache-2.0. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <path d="M28 76a16 16 0 0 1 16-16h56l20 22h92a16 16 0 0 1 16 16v14H28z" fill="#047857"/>
-  <rect x="28" y="96" width="200" height="112" rx="16" fill="#10b981"/>
-  <path d="M128 122v60M128 134l22 14M128 158l22 14" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8ba1"/><stop offset="1" stop-color="#55647a"/></linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243247"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+  </defs>
+  <path d="M20 70a22 22 0 0 1 22-22h52a22 22 0 0 1 15.600 6.500L122 67h92a22 22 0 0 1 22 22v50H20z" fill="url(#back)"/>
+  <rect x="20" y="84" width="216" height="128" rx="26" fill="url(#front)"/>
+  <!-- A thin light edge keeps the dark panel visible on dark backgrounds. -->
+  <rect x="21.500" y="85.500" width="213" height="125" rx="24.500" fill="none" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="3"/>
+  <g fill="none" stroke-width="15">
+    <path d="M128 114A34 34 0 0 1 157.445 131" stroke="#f43f5e"/>
+    <path d="M157.445 131A34 34 0 0 1 157.445 165" stroke="#f59e0b"/>
+    <path d="M157.445 165A34 34 0 0 1 128 182" stroke="#22c55e"/>
+    <path d="M128 182A34 34 0 0 1 98.555 165" stroke="#06b6d4"/>
+    <path d="M98.555 165A34 34 0 0 1 98.555 131" stroke="#6366f1"/>
+    <path d="M98.555 131A34 34 0 0 1 128 114" stroke="#d946ef"/>
+  </g>
 </svg>

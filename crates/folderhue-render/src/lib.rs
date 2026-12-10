@@ -1,4 +1,4 @@
-//! FoldRune rendering engine.
+//! FolderHue rendering engine.
 //!
 //! Pure CPU work with no file or network access: callers hand in bytes and get
 //! pixels back. Imported artwork is untrusted and goes through [`Artwork`],

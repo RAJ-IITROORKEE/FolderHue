@@ -84,7 +84,7 @@ passes the same SVG checks as an imported file.
 
 **Trademarks.** Devicon and Simple Icons contain logos that are trademarks of their owners, and Simple Icons
 notes that some brands have their own usage guidelines. The copyright licenses above do not grant trademark
-rights. FoldRune bundles the logos by owner decision (D-037) for labelling the user's own folders, states in
+rights. FolderHue bundles the logos by owner decision (D-037) for labelling the user's own folders, states in
 the README and the interface that logos are trademarks of their owners, and will remove a logo on request.
 
 ### Transitive review

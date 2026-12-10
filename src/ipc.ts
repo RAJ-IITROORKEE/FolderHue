@@ -1,5 +1,5 @@
 // The only module that talks to the Rust backend. Types mirror
-// crates/foldrune-core and src-tauri/src/commands.rs (camelCase over IPC).
+// crates/folderhue-core and src-tauri/src/commands.rs (camelCase over IPC).
 // Validation happens in Rust; nothing here is a security boundary.
 // The UI never handles file paths: folders and imported images are picked in
 // native dialogs opened by Rust and referred to by opaque ids.
@@ -174,5 +174,5 @@ export function toIpcError(reason: unknown): IpcError {
       return { code: candidate.code, message: candidate.message };
     }
   }
-  return { code: "unexpected", message: "Unexpected error from the FoldRune backend." };
+  return { code: "unexpected", message: "Unexpected error from the FolderHue backend." };
 }

@@ -9,8 +9,8 @@ use std::os::windows::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use foldrune_platform::windows::{validate_folder, UndoOutcome, WindowsAdapter};
-use foldrune_platform::PlatformError;
+use folderhue_platform::windows::{validate_folder, UndoOutcome, WindowsAdapter};
+use folderhue_platform::PlatformError;
 
 const READONLY: u32 = 0x1;
 const HIDDEN: u32 = 0x2;
@@ -56,7 +56,7 @@ fn owned_icons(folder: &Path) -> Vec<String> {
     let mut names: Vec<String> = fs::read_dir(folder)
         .expect("read folder")
         .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
-        .filter(|name| name.starts_with(".foldrune-"))
+        .filter(|name| name.starts_with(".folderhue-") || name.starts_with(".foldrune-"))
         .collect();
     names.sort();
     names
@@ -218,6 +218,59 @@ fn undo_works_without_a_journal_record() {
     assert!(owned_icons(&folder).is_empty());
 }
 
+/// Folders customized by FoldRune (the former name) must stay undoable.
+#[test]
+fn undo_takes_over_records_written_under_the_former_name() {
+    let sandbox = Sandbox::new("legacy-journal");
+    let folder = sandbox.folder("folder");
+    let original = b"[.ShellClassInfo]\r\nInfoTip=mine\r\n".to_vec();
+    fs::write(ini(&folder), &original).expect("write");
+
+    let old_app =
+        WindowsAdapter::new(sandbox.root.join("old-journal")).without_shell_notifications();
+    old_app
+        .apply(&folder, ICON_A)
+        .expect("apply with the old journal");
+
+    let renamed_app = WindowsAdapter::new(sandbox.root.join("journal"))
+        .with_legacy_journal(sandbox.root.join("old-journal"))
+        .without_shell_notifications();
+    assert_eq!(
+        renamed_app.undo(&folder).expect("undo"),
+        UndoOutcome::Restored
+    );
+    assert_eq!(fs::read(ini(&folder)).expect("ini"), original);
+    assert!(owned_icons(&folder).is_empty());
+    let leftover_records = fs::read_dir(sandbox.root.join("old-journal"))
+        .map(|entries| entries.count())
+        .unwrap_or(0);
+    assert_eq!(leftover_records, 0, "the old record was moved, not copied");
+}
+
+#[test]
+fn icons_with_the_former_prefix_are_recognized_and_removed() {
+    let sandbox = Sandbox::new("legacy-prefix");
+    let folder = sandbox.folder("folder");
+    let legacy_icon = ".foldrune-0123456789ab.ico";
+    fs::write(folder.join(legacy_icon), ICON_A).expect("write");
+    fs::write(
+        ini(&folder),
+        format!("[.ShellClassInfo]\r\nIconResource={legacy_icon},0\r\nInfoTip=keep\r\n"),
+    )
+    .expect("write");
+
+    assert!(sandbox.adapter.is_customized(&folder).expect("query"));
+    assert_eq!(
+        sandbox.adapter.undo(&folder).expect("undo"),
+        UndoOutcome::RemovedOwnedChanges
+    );
+    assert_eq!(
+        fs::read(ini(&folder)).expect("ini"),
+        b"[.ShellClassInfo]\r\nInfoTip=keep\r\n"
+    );
+    assert!(!folder.join(legacy_icon).exists());
+}
+
 #[test]
 fn failed_apply_leaves_the_folder_unchanged() {
     let sandbox = Sandbox::new("rollback");
@@ -226,7 +279,7 @@ fn failed_apply_leaves_the_folder_unchanged() {
     fs::write(ini(&folder), &original).expect("write");
     let attributes_before = attributes(&folder);
 
-    // Find the icon name FoldRune will use, then occupy it with other content.
+    // Find the icon name FolderHue will use, then occupy it with other content.
     sandbox.adapter.apply(&folder, ICON_A).expect("apply");
     let icon_name = owned_icons(&folder).remove(0);
     sandbox.adapter.undo(&folder).expect("undo");

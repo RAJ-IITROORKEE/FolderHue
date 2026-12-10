@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/app-icon.svg" width="112" height="112" alt="FoldRune logo">
+  <img src="assets/app-icon.svg" width="112" height="112" alt="FolderHue logo">
 </p>
 
-<h1 align="center">FoldRune</h1>
+<h1 align="center">FolderHue</h1>
 
 <p align="center">
   A free, lightweight, local-first folder customization utility.<br>
@@ -19,18 +19,18 @@
 ---
 
 > [!NOTE]
-> **FoldRune is an early preview (v0.2.0).** Choosing a color, shape and icon, using an icon on its own,
+> **FolderHue is an early preview (v0.3.0).** Choosing a color, shape and icon, using an icon on its own,
 > importing your own SVG/PNG, applying to folders and undoing all work. Text inside icons, online icon
 > search and the top-level Windows 11 menu entry are not built yet; see the [roadmap](#roadmap). Every
-> change FoldRune makes to a folder can be undone from the app.
+> change FolderHue makes to a folder can be undone from the app.
 
 <p align="center">
-  <img src="docs/screenshot.png" width="760" alt="FoldRune window: icon library, live preview and color presets">
+  <img src="docs/screenshot.png" width="760" alt="FolderHue window: icon library, live preview and color presets">
 </p>
 
 ## Contents
 
-- [What FoldRune does](#what-foldrune-does)
+- [What FolderHue does](#what-folderhue-does)
 - [Principles](#principles)
 - [Install](#install)
 - [Build from source](#build-from-source)
@@ -41,9 +41,9 @@
 - [Contributing](#contributing)
 - [License](#license)
 
-## What FoldRune does
+## What FolderHue does
 
-Right-click a folder, choose **Customize with FoldRune** (on Windows 11 it is under **Show more options**),
+Right-click a folder, choose **Customize with FolderHue** (on Windows 11 it is under **Show more options**),
 and pick how it should look:
 
 - **Two styles** — a colored folder with an icon on it, or **the icon on its own** as the folder's icon.
@@ -58,19 +58,19 @@ and pick how it should look:
 - **Your own artwork** — import an SVG or PNG; it is validated and sanitized before use.
 - **Preview** — see the result at 256, 48, 32 and 16 px on a dark or light background before applying.
 - **Several folders at once** — add as many folders as you like and apply one style to all of them.
-- **Undo** — *Remove FoldRune icon* puts a folder back exactly as it was; FoldRune never overwrites
+- **Undo** — *Remove FolderHue icon* puts a folder back exactly as it was; FolderHue never overwrites
   settings it does not own.
 
 Planned: a few characters of **text** inside the icon, favorites, and optional online icon search.
 
-FoldRune uses the mechanism Windows documents for this (`desktop.ini` plus a generated multi-resolution `.ico`).
+FolderHue uses the mechanism Windows documents for this (`desktop.ini` plus a generated multi-resolution `.ico`).
 It does not patch Explorer, replace system icons or run in the background. Windows does not let applications
-recolor a folder's *name text*, so FoldRune does not promise that. Explorer caches folder icons, so a change
+recolor a folder's *name text*, so FolderHue does not promise that. Explorer caches folder icons, so a change
 can take a moment (or a refresh) to show.
 
 ### What it changes in a folder
 
-- one hidden file `.foldrune-<id>.ico` (the icon),
+- one hidden file `.folderhue-<id>.ico` (the icon),
 - one `IconResource` line in the folder's `desktop.ini` (created if missing; everything else in it is kept),
 - the folder's *read-only* attribute, which is how Windows knows to read `desktop.ini`.
 
@@ -87,7 +87,7 @@ can take a moment (or a refresh) to show.
 
 ## Install
 
-1. Download `FoldRune_<version>_x64-setup.exe` from the [Releases](https://github.com/RAJ-IITROORKEE/FoldRune/releases) page.
+1. Download `FolderHue_<version>_x64-setup.exe` from the [Releases](https://github.com/RAJ-IITROORKEE/FoldRune/releases) page.
 2. Run it. It installs for the current user only and does not need administrator rights.
 
 Notes:
@@ -95,12 +95,14 @@ Notes:
 - **Windows 11 x64** is the supported target. Windows 10 may work but is untested.
 - The installer is **not code-signed yet**, so Windows SmartScreen will warn about an unknown publisher.
   Only run it if you trust this repository; you can also [build from source](#build-from-source).
-- FoldRune uses the **Microsoft Edge WebView2 Runtime**, which is preinstalled on Windows 11. If it is missing,
+- FolderHue uses the **Microsoft Edge WebView2 Runtime**, which is preinstalled on Windows 11. If it is missing,
   the installer downloads Microsoft's bootstrapper.
-- The installer adds the **Customize with FoldRune** entry to the folder right-click menu for your user
+- The installer adds the **Customize with FolderHue** entry to the folder right-click menu for your user
   account and removes it again on uninstall.
+- FolderHue was called FoldRune before version 0.3.0. If you installed FoldRune, uninstall it; folders it
+  customized are still recognized and can be undone by FolderHue.
 - Uninstall from *Settings → Apps → Installed apps*. Uninstalling does not change folders you customized;
-  use *Remove FoldRune icon* in the app first if you want them restored.
+  use *Remove FolderHue icon* in the app first if you want them restored.
 
 ## Build from source
 
@@ -130,7 +132,7 @@ cargo test --workspace --locked
 npm run typecheck
 npm run test
 
-# Release executable (target\release\foldrune.exe)
+# Release executable (target\release\folderhue.exe)
 npm run tauri -- build --no-bundle -- --locked
 
 # Installer (target\release\bundle\nsis\). The Tauri bundler downloads NSIS on first use.
@@ -140,10 +142,10 @@ npm run tauri -- build --bundles nsis -- --locked
 ## Architecture
 
 ```text
-crates/foldrune-core/      Pure domain model: style recipes, validation, typed errors. No I/O.
-crates/foldrune-render/    Folder templates, SVG/PNG sanitizing, composition, ICO encoding (resvg, tiny-skia).
-crates/foldrune-library/   Offline icon catalog and search.
-crates/foldrune-platform/  desktop.ini editing, undo journal and the Windows adapter.
+crates/folderhue-core/      Pure domain model: style recipes, validation, typed errors. No I/O.
+crates/folderhue-render/    Folder templates, SVG/PNG sanitizing, composition, ICO encoding (resvg, tiny-skia).
+crates/folderhue-library/   Offline icon catalog and search.
+crates/folderhue-platform/  desktop.ini editing, undo journal and the Windows adapter.
 src-tauri/                 Thin Tauri v2 bridge: typed commands, minimal capabilities, strict CSP.
 src/                       React + TypeScript UI (Vite, Tailwind, shadcn-style components). Talks to Rust only through src/ipc.ts.
 assets/                    Original artwork and the bundled icon catalogs with their licenses.
@@ -162,7 +164,7 @@ Design rules that shape the code:
 
 ## Performance
 
-Targets are defined in [PERFORMANCE.md](PERFORMANCE.md). Measured on v0.2.0
+Targets are defined in [PERFORMANCE.md](PERFORMANCE.md). Measured on v0.2.0 (same code as v0.3.0 apart from the rename)
 (method and caveats in [docs/BENCHMARKS.md](docs/BENCHMARKS.md)):
 
 | Metric | Measured | Target |
@@ -179,7 +181,7 @@ Targets are defined in [PERFORMANCE.md](PERFORMANCE.md). Measured on v0.2.0
 - No network access at startup; no telemetry of any kind.
 - Imported SVG/PNG files are treated as hostile: size and complexity limits, no scripts, external references
   or embedded content.
-- FoldRune only touches folders you explicitly select, never system folders, links or network shares.
+- FolderHue only touches folders you explicitly select, never system folders, links or network shares.
 - To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do not open a public issue for it.
 
 ## Roadmap
@@ -189,7 +191,7 @@ Targets are defined in [PERFORMANCE.md](PERFORMANCE.md). Measured on v0.2.0
 - [x] **Icon library and editor** — four offline icon sets (line, colored, language and brand logos), live
       preview, color presets, icon-only style, placement controls.
 - [x] **Apply, undo and the right-click menu** — `desktop.ini` integration with journal and restore, several
-      folders at once, per-user **Customize with FoldRune** entry in the folder context menu.
+      folders at once, per-user **Customize with FolderHue** entry in the folder context menu.
 - [ ] **Text inside icons**, favorites and categories, style presets, export/import of styles.
 - [ ] **Optional online icon search** (Iconify, opt-in).
 - [ ] **Hardening for 1.0** — signed installer if possible, CI, broader Explorer testing.
@@ -206,11 +208,11 @@ they concern testing (fixtures only), licensing and security.
 
 ## License
 
-FoldRune is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
+FolderHue is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
 
 Third-party software keeps its own licenses: an overview is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 and the full texts shipped with the application are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
-FoldRune is built with [Tauri](https://tauri.app/), [React](https://react.dev/), [resvg](https://github.com/linebender/resvg)
+FolderHue is built with [Tauri](https://tauri.app/), [React](https://react.dev/), [resvg](https://github.com/linebender/resvg)
 and the Rust ecosystem.
 
 Bundled icons: Lucide (ISC), Fluent Emoji (MIT, Microsoft), Devicon (MIT) and Simple Icons (CC0-1.0). The
@@ -218,7 +220,7 @@ licenses and provenance of each set are in [`assets/icons/`](assets/icons/).
 
 **Trademarks.** The icon sets include logos of products, companies and projects. Those logos and names are
 trademarks of their respective owners. They are provided so you can label your own folders; their presence
-does not imply any affiliation with, or endorsement of, FoldRune by the trademark owners. If you own a mark
+does not imply any affiliation with, or endorsement of, FolderHue by the trademark owners. If you own a mark
 and want it removed, please open an issue.
 
-FoldRune is not affiliated with or endorsed by Microsoft. Windows is a trademark of the Microsoft group of companies.
+FolderHue is not affiliated with or endorsed by Microsoft. Windows is a trademark of the Microsoft group of companies.

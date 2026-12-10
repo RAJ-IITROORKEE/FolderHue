@@ -85,7 +85,7 @@ function cleanTags(tags) {
 /**
  * Splits a standalone SVG file into its viewBox and inner markup. Drawing
  * attributes on the root element (fill, stroke, ...) are moved onto a group
- * so the body renders the same inside FoldRune's own root element.
+ * so the body renders the same inside FolderHue's own root element.
  */
 function splitSvg(svg) {
   const match = /<svg\b([^>]*)>([\s\S]*)<\/svg>/i.exec(svg);

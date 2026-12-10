@@ -1,5 +1,7 @@
 # FoldRune — product and architecture specification
 
+> The product was renamed **FolderHue** on 2026-12-10 (docs/DECISIONS.md D-044). This specification keeps the former name FoldRune.
+
 Status: proposed; owner approval required before implementation. Apache-2.0 for original project code. Product name provisional; verify trademark/name before publishing.
 
 ## Product

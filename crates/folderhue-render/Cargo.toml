@@ -1,6 +1,6 @@
 [package]
-name = "foldrune-render"
-description = "FoldRune rendering engine: folder templates, safe SVG/PNG import, composition and ICO encoding."
+name = "folderhue-render"
+description = "FolderHue rendering engine: folder templates, safe SVG/PNG import, composition and ICO encoding."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,7 +8,7 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-foldrune-core = { path = "../foldrune-core" }
+folderhue-core = { path = "../folderhue-core" }
 ico = "0.6"
 # No text, system fonts or embedded raster decoders: smaller binary and a
 # smaller attack surface for imported SVG.
@@ -17,4 +17,4 @@ thiserror.workspace = true
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd", "png-format"] }
 
 [dev-dependencies]
-foldrune-library = { path = "../foldrune-library" }
+folderhue-library = { path = "../folderhue-library" }

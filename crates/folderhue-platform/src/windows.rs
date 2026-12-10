@@ -2,7 +2,7 @@
 //! `desktop.ini` mechanism.
 //!
 //! What it writes inside a folder: one hidden icon file named
-//! `.foldrune-<hash>.ico` and one `IconResource` line in `desktop.ini`. It
+//! `.folderhue-<hash>.ico` and one `IconResource` line in `desktop.ini`. It
 //! also sets the folder's read-only attribute, which is how Windows knows to
 //! read `desktop.ini`. Everything else in the folder is left untouched, and
 //! every change is recorded in the journal first so it can be undone.
@@ -31,14 +31,14 @@ const INI_NAME: &str = "desktop.ini";
 const MAX_INI_BYTES: u64 = 1024 * 1024;
 /// Hex digits of the content hash used in icon file names.
 const ICON_NAME_HASH_LEN: usize = 12;
-/// Attributes that `SetFileAttributesW` can change and that FoldRune restores.
+/// Attributes that `SetFileAttributesW` can change and that FolderHue restores.
 const SETTABLE_ATTRIBUTES: u32 = FILE_ATTRIBUTE_READONLY
     | FILE_ATTRIBUTE_HIDDEN
     | FILE_ATTRIBUTE_SYSTEM
     | FILE_ATTRIBUTE_ARCHIVE
     | FILE_ATTRIBUTE_NOT_CONTENT_INDEXED;
 const HIDDEN_SYSTEM: u32 = FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM;
-/// Environment variables naming folders FoldRune refuses to work in.
+/// Environment variables naming folders FolderHue refuses to work in.
 const PROTECTED_ROOTS: [&str; 4] = [
     "SystemRoot",
     "ProgramFiles",
@@ -49,12 +49,12 @@ const PROTECTED_ROOTS: [&str; 4] = [
 /// Result of an undo.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UndoOutcome {
-    /// The folder is exactly as it was before FoldRune changed it.
+    /// The folder is exactly as it was before FolderHue changed it.
     Restored,
     /// Something else changed `desktop.ini` afterwards, or the undo record is
-    /// missing: only FoldRune's own line and icon file were removed.
+    /// missing: only FolderHue's own line and icon file were removed.
     RemovedOwnedChanges,
-    /// FoldRune had not customized this folder.
+    /// FolderHue had not customized this folder.
     NothingToUndo,
 }
 
@@ -62,16 +62,35 @@ pub enum UndoOutcome {
 #[derive(Debug, Clone)]
 pub struct WindowsAdapter {
     journal: Journal,
+    /// Journal written under the product's former name, if any.
+    legacy_journal: Option<Journal>,
     notify_shell: bool,
 }
 
 impl WindowsAdapter {
-    /// `journal_directory` is FoldRune's own data directory for undo records.
+    /// `journal_directory` is FolderHue's own data directory for undo records.
     #[must_use]
     pub fn new(journal_directory: PathBuf) -> Self {
         Self {
             journal: Journal::new(journal_directory),
+            legacy_journal: None,
             notify_shell: true,
+        }
+    }
+
+    /// Also takes over undo records from `directory`, the journal of versions
+    /// released under the former name FoldRune, the first time each folder is
+    /// applied to or undone.
+    #[must_use]
+    pub fn with_legacy_journal(mut self, directory: PathBuf) -> Self {
+        self.legacy_journal = Some(Journal::new(directory));
+        self
+    }
+
+    fn adopt_legacy_record(&self, folder: &Path) -> Result<(), PlatformError> {
+        match &self.legacy_journal {
+            Some(legacy) => self.journal.adopt_from(legacy, folder),
+            None => Ok(()),
         }
     }
 
@@ -82,7 +101,7 @@ impl WindowsAdapter {
         self
     }
 
-    /// Whether the folder currently points at a FoldRune icon.
+    /// Whether the folder currently points at a FolderHue icon.
     pub fn is_customized(&self, folder: &Path) -> Result<bool, PlatformError> {
         let folder = validate_folder(folder)?;
         Ok(read_ini(&folder.join(INI_NAME))?
@@ -96,6 +115,7 @@ impl WindowsAdapter {
         let ini_path = folder.join(INI_NAME);
         let original_ini = read_ini(&ini_path)?;
         let folder_attributes = attributes(&folder)?;
+        self.adopt_legacy_record(&folder)?;
         let previous = self.journal.load(&folder)?;
 
         let icon_hash = content_hash(icon);
@@ -173,12 +193,13 @@ impl WindowsAdapter {
         Ok(())
     }
 
-    /// Removes FoldRune's customization from a folder.
+    /// Removes FolderHue's customization from a folder.
     pub fn undo(&self, folder: &Path) -> Result<UndoOutcome, PlatformError> {
         let folder = validate_folder(folder)?;
         let ini_path = folder.join(INI_NAME);
         let current_ini = read_ini(&ini_path)?;
 
+        self.adopt_legacy_record(&folder)?;
         let Some(record) = self.journal.load(&folder)? else {
             return self.undo_without_record(&folder, &ini_path, current_ini);
         };
@@ -204,7 +225,7 @@ impl WindowsAdapter {
             }
             UndoOutcome::Restored
         } else {
-            // Someone else edited desktop.ini after FoldRune: take out only our line.
+            // Someone else edited desktop.ini after FolderHue: take out only our line.
             remove_owned_line(&ini_path, current_ini, &record.icon_file)?;
             UndoOutcome::RemovedOwnedChanges
         };
@@ -217,7 +238,7 @@ impl WindowsAdapter {
         Ok(outcome)
     }
 
-    /// Undo for a folder that has a FoldRune icon but no undo record (for
+    /// Undo for a folder that has a FolderHue icon but no undo record (for
     /// example after the folder was moved): removes only what is recognizably ours.
     fn undo_without_record(
         &self,
@@ -244,7 +265,7 @@ impl WindowsAdapter {
     }
 }
 
-/// Checks that `path` is an ordinary local folder FoldRune may customize and
+/// Checks that `path` is an ordinary local folder FolderHue may customize and
 /// returns it in canonical form.
 ///
 /// Rejected: relative paths, network and device paths, drive roots, alternate
@@ -380,7 +401,7 @@ fn remove_file(path: &Path) -> Result<(), PlatformError> {
     }
 }
 
-/// Deletes a file only if it still has the content FoldRune wrote.
+/// Deletes a file only if it still has the content FolderHue wrote.
 fn remove_if_content_is(path: &Path, expected_hash: &str) -> Result<(), PlatformError> {
     match fs::read(path) {
         Ok(bytes) if content_hash(&bytes) == expected_hash => remove_file(path),
@@ -390,7 +411,7 @@ fn remove_if_content_is(path: &Path, expected_hash: &str) -> Result<(), Platform
     }
 }
 
-/// Removes FoldRune's `IconResource` line; deletes `desktop.ini` when nothing
+/// Removes FolderHue's `IconResource` line; deletes `desktop.ini` when nothing
 /// else is left in it.
 fn remove_owned_line(
     ini_path: &Path,
@@ -441,7 +462,7 @@ fn set_attributes(path: &Path, attributes: u32) -> Result<(), PlatformError> {
 }
 
 /// Asks Explorer to re-read the folder's appearance. Explorer may still show
-/// a cached icon for a while; FoldRune never clears caches or restarts it.
+/// a cached icon for a while; FolderHue never clears caches or restarts it.
 fn notify_shell(folder: &Path) {
     let wide = to_wide(folder);
     for event in [SHCNE_UPDATEITEM, SHCNE_UPDATEDIR] {

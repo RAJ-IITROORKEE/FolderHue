@@ -1,6 +1,6 @@
 [package]
-name = "foldrune-library"
-description = "FoldRune offline icon catalog and search."
+name = "folderhue-library"
+description = "FolderHue offline icon catalog and search."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

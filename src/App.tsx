@@ -279,7 +279,7 @@ export function App() {
 
   const handleUndo = () =>
     run(async () => {
-      await showResults(await undoFolders(folderIds), `FoldRune icon removed from ${folderCountLabel}.`);
+      await showResults(await undoFolders(folderIds), `FolderHue icon removed from ${folderCountLabel}.`);
     });
 
   const handleReset = () => {
@@ -301,10 +301,21 @@ export function App() {
       <main className="grid h-screen grid-cols-[292px_minmax(0,1fr)_256px] grid-rows-[auto_minmax(0,1fr)_auto] gap-2.5 p-2.5">
         <header className="col-span-full flex items-center gap-2 px-0.5">
           <svg viewBox="0 0 256 256" className="size-5" aria-hidden="true">
-            <path d="M28 76a16 16 0 0 1 16-16h56l20 22h92a16 16 0 0 1 16 16v14H28z" fill="#047857" />
-            <rect x="28" y="96" width="200" height="112" rx="16" fill="#10b981" />
+            <path
+              d="M20 70a22 22 0 0 1 22-22h52a22 22 0 0 1 15.600 6.500L122 67h92a22 22 0 0 1 22 22v50H20z"
+              fill="#64748b"
+            />
+            <rect x="20" y="84" width="216" height="128" rx="26" fill="#1e293b" stroke="#64748b" strokeWidth="4" />
+            <g fill="none" strokeWidth="18">
+              <path d="M128 114A34 34 0 0 1 157.445 131" stroke="#f43f5e" />
+              <path d="M157.445 131A34 34 0 0 1 157.445 165" stroke="#f59e0b" />
+              <path d="M157.445 165A34 34 0 0 1 128 182" stroke="#22c55e" />
+              <path d="M128 182A34 34 0 0 1 98.555 165" stroke="#06b6d4" />
+              <path d="M98.555 165A34 34 0 0 1 98.555 131" stroke="#6366f1" />
+              <path d="M98.555 131A34 34 0 0 1 128 114" stroke="#d946ef" />
+            </g>
           </svg>
-          <h1 className="text-sm font-semibold tracking-tight">FoldRune</h1>
+          <h1 className="text-sm font-semibold tracking-tight">FolderHue</h1>
           {info !== null && <span className="text-xs text-muted-foreground">v{info.version}</span>}
         </header>
 
@@ -388,7 +399,7 @@ export function App() {
             {folders.length === 0 ? (
               <p className="rounded-lg border border-dashed px-3 py-6 text-center text-xs text-muted-foreground">
                 Add the folders you want to customize, or right-click a folder in Explorer and choose
-                “Customize with FoldRune”.
+                “Customize with FolderHue”.
               </p>
             ) : (
               <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
@@ -404,7 +415,7 @@ export function App() {
                         {folder.customized && (
                           <span className="flex animate-pop-in items-center gap-1 rounded-full border border-success/40 bg-success/10 px-1.5 py-px text-[10px] font-medium text-success">
                             <Check className="size-2.5" />
-                            FoldRune icon
+                            FolderHue icon
                           </span>
                         )}
                         <Hint label="Remove from this list">
@@ -576,7 +587,7 @@ export function App() {
           <Hint label="Put the listed folders back as they were">
             <Button variant="outline" onClick={handleUndo} disabled={busy || folders.length === 0}>
               <Undo2 />
-              Remove FoldRune icon
+              Remove FolderHue icon
             </Button>
           </Hint>
           <Button variant="default" onClick={handleApply} disabled={applyDisabled}>

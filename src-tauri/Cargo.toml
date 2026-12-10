@@ -1,6 +1,6 @@
 [package]
-name = "foldrune"
-description = "FoldRune desktop shell: thin Tauri bridge over the Rust core."
+name = "folderhue"
+description = "FolderHue desktop shell: thin Tauri bridge over the Rust core."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -13,10 +13,10 @@ publish.workspace = true
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-foldrune-core = { path = "../crates/foldrune-core" }
-foldrune-library = { path = "../crates/foldrune-library" }
-foldrune-platform = { path = "../crates/foldrune-platform" }
-foldrune-render = { path = "../crates/foldrune-render" }
+folderhue-core = { path = "../crates/folderhue-core" }
+folderhue-library = { path = "../crates/folderhue-library" }
+folderhue-platform = { path = "../crates/folderhue-platform" }
+folderhue-render = { path = "../crates/folderhue-render" }
 # Native folder and file pickers, opened from Rust only.
 rfd = { version = "0.18", default-features = false }
 serde.workspace = true

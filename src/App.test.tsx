@@ -44,7 +44,7 @@ function chooseTab(name: string): void {
 describe("App", () => {
   beforeEach(() => {
     mocked.getAppInfo.mockResolvedValue({
-      name: "FoldRune",
+      name: "FolderHue",
       version: "0.2.0",
       templates: ["classic", "sharp", "pocket", "none"],
       collections: [
@@ -158,7 +158,7 @@ describe("App", () => {
 
     expect(await screen.findByText("Icon applied to 1 folder.")).toBeTruthy();
     expect(mocked.applyRecipe).toHaveBeenCalledWith(expect.objectContaining({ templateId: "classic" }), [7]);
-    expect(await screen.findByText("FoldRune icon")).toBeTruthy();
+    expect(await screen.findByText("FolderHue icon")).toBeTruthy();
     expect(screen.getByText("Icon applied.")).toBeTruthy();
   });
 
@@ -168,7 +168,7 @@ describe("App", () => {
     render(<App />);
     expect(await screen.findByText("Photos")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Remove FoldRune icon" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove FolderHue icon" }));
     expect(await screen.findByText("0 done, 1 failed. See the folder list.")).toBeTruthy();
     expect(screen.getByText("The folder could not be changed.")).toBeTruthy();
 

@@ -1,13 +1,13 @@
 //! Development tool: renders sample icons to PNG and ICO files so the output
 //! can be looked at.
 //!
-//!     cargo run -p foldrune-render --example preview -- <output directory>
+//!     cargo run -p folderhue-render --example preview -- <output directory>
 
 use std::path::PathBuf;
 use std::time::Instant;
 
-use foldrune_core::{EmblemInput, EmblemSource, RecipeInput, StyleRecipe, SCHEMA_VERSION};
-use foldrune_render::{render_ico, render_icon_sheet, render_png, Artwork, ICON_ONLY};
+use folderhue_core::{EmblemInput, EmblemSource, RecipeInput, StyleRecipe, SCHEMA_VERSION};
+use folderhue_render::{render_ico, render_icon_sheet, render_png, Artwork, ICON_ONLY};
 
 /// template, folder color, tab color, collection, icon, icon size (permille)
 const SAMPLES: [(&str, &str, &str, &str, &str, u16); 5] = [
@@ -41,7 +41,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     std::fs::create_dir_all(&output)?;
 
     for (template_id, primary, accent, collection, icon, scale) in SAMPLES {
-        let found = foldrune_library::find(collection, icon).ok_or("sample icon exists")?;
+        let found = folderhue_library::find(collection, icon).ok_or("sample icon exists")?;
         let icon_only = template_id == ICON_ONLY;
         let tint = found
             .entry
@@ -94,7 +94,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("emoji", Some("fluent-emoji"), ""),
         ("brands-auto", Some("simple-icons"), "auto"),
     ] {
-        let page = foldrune_library::search(collection, query, 0, 54);
+        let page = folderhue_library::search(collection, query, 0, 54);
         let icons = page
             .items
             .iter()

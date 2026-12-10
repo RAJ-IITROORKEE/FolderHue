@@ -1,9 +1,9 @@
-//! Original FoldRune folder silhouettes, drawn on a 256x256 canvas.
+//! Original FolderHue folder silhouettes, drawn on a 256x256 canvas.
 //!
 //! Each template is generated as SVG text from validated colors only, so the
 //! output is trusted input for the renderer.
 
-use foldrune_core::Rgb;
+use folderhue_core::Rgb;
 
 /// Side of the design canvas all templates are drawn on.
 pub(crate) const CANVAS: f32 = 256.0;

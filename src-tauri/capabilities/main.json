@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "main",
-  "description": "Main window: FoldRune's own typed commands only. No core, filesystem, shell, HTTP or dialog permissions.",
+  "description": "Main window: FolderHue's own typed commands only. No core, filesystem, shell, HTTP or dialog permissions.",
   "windows": ["main"],
   "permissions": [
     "allow-app-info",

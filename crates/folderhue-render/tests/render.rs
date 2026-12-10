@@ -1,8 +1,8 @@
 //! Integration tests for the rendering engine: composition, determinism,
 //! ICO structure and rejection of hostile imports.
 
-use foldrune_core::{EmblemInput, EmblemSource, RecipeInput, StyleRecipe, SCHEMA_VERSION};
-use foldrune_render::{
+use folderhue_core::{EmblemInput, EmblemSource, RecipeInput, StyleRecipe, SCHEMA_VERSION};
+use folderhue_render::{
     limits, render_ico, render_icon_sheet, render_png, Artwork, RenderError, ICON_ONLY, ICO_SIZES,
     TEMPLATE_IDS,
 };
@@ -100,15 +100,15 @@ fn icon_only_style_draws_just_the_icon_and_requires_one() {
 fn every_bundled_icon_is_accepted_and_has_a_size() {
     let mut failures = Vec::new();
     let mut checked = 0;
-    for collection in foldrune_library::collections() {
-        let count = foldrune_library::icon_count(collection.id).expect("known collection");
+    for collection in folderhue_library::collections() {
+        let count = folderhue_library::icon_count(collection.id).expect("known collection");
         let mut offset = 0;
         while offset < count {
-            let page = foldrune_library::search(
+            let page = folderhue_library::search(
                 Some(collection.id),
                 "",
                 offset,
-                foldrune_library::MAX_PAGE_SIZE,
+                folderhue_library::MAX_PAGE_SIZE,
             );
             for icon in &page.items {
                 let svg = icon.entry.to_svg(collection.style, "#888888");

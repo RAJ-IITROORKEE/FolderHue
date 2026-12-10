@@ -1,15 +1,15 @@
-# Measures startup time and idle memory of a FoldRune release build.
+# Measures startup time and idle memory of a FolderHue release build.
 #
 #     . .\scripts\dev-env.ps1
 #     .\scripts\measure-baseline.ps1 -Runs 20 -IdleSeconds 30
 #
-# Only the FoldRune process started here and its own descendants (its WebView2
+# Only the FolderHue process started here and its own descendants (its WebView2
 # processes) are inspected. Nothing else on the machine is enumerated.
 # Startup = time from the top of main() to the UI's first committed render, as
 # reported by the app itself (excludes OS process creation).
 
 param(
-    [string]$Exe = 'target\release\foldrune.exe',
+    [string]$Exe = 'target\release\folderhue.exe',
     [int]$Runs = 20,
     [int]$IdleSeconds = 30,
     [int]$StartupTimeoutSeconds = 30
@@ -22,7 +22,7 @@ if (-not (Test-Path -LiteralPath $exePath)) {
 }
 $outputDirectory = Join-Path $root '.local\tmp\bench'
 New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
-$env:FOLDRUNE_BENCH = '1'
+$env:FOLDERHUE_BENCH = '1'
 
 function Get-ProcessTree([int]$rootProcessId) {
     $pending = @($rootProcessId)
@@ -46,7 +46,7 @@ function Get-ProcessTree([int]$rootProcessId) {
     return $all
 }
 
-function Start-FoldRune([string]$stdoutPath) {
+function Start-FolderHue([string]$stdoutPath) {
     if (Test-Path -LiteralPath $stdoutPath) {
         Remove-Item -LiteralPath $stdoutPath
     }
@@ -67,7 +67,7 @@ function Wait-UiReady([string]$stdoutPath) {
     return $null
 }
 
-function Stop-FoldRune($process) {
+function Stop-FolderHue($process) {
     $tree = Get-ProcessTree $process.Id
     $null = $process.CloseMainWindow()
     if (-not $process.WaitForExit(10000)) {
@@ -82,14 +82,14 @@ $startupSamples = @()
 $leftoverCounts = @()
 for ($run = 1; $run -le $Runs; $run++) {
     $stdoutPath = Join-Path $outputDirectory "startup-$run.txt"
-    $process = Start-FoldRune $stdoutPath
+    $process = Start-FolderHue $stdoutPath
     $elapsed = Wait-UiReady $stdoutPath
     if ($null -eq $elapsed) {
         Write-Host "run ${run}: UI ready signal not received"
     } else {
         $startupSamples += $elapsed
     }
-    $leftoverCounts += Stop-FoldRune $process
+    $leftoverCounts += Stop-FolderHue $process
 }
 
 $sorted = @($startupSamples | Sort-Object)
@@ -103,7 +103,7 @@ Write-Host "processes_left_after_exit_max=$(($leftoverCounts | Measure-Object -M
 
 # Idle memory of the app and its WebView2 descendants.
 $stdoutPath = Join-Path $outputDirectory 'idle.txt'
-$process = Start-FoldRune $stdoutPath
+$process = Start-FolderHue $stdoutPath
 $null = Wait-UiReady $stdoutPath
 Start-Sleep -Seconds $IdleSeconds
 $tree = Get-ProcessTree $process.Id
@@ -118,6 +118,6 @@ foreach ($processId in $tree) {
     }
 }
 Write-Host ("idle_after_s={0} processes={1} total_private_ws_mib={2:N1} total_private_bytes_mib={3:N1}" -f $IdleSeconds, $tree.Count, ($totalPrivateWorkingSet / 1MB), ($totalPrivateBytes / 1MB))
-$leftover = Stop-FoldRune $process
+$leftover = Stop-FolderHue $process
 Write-Host "processes_left_after_exit=$leftover"
 Write-Host "exe_bytes=$((Get-Item -LiteralPath $exePath).Length)"

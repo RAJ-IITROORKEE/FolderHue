@@ -10,13 +10,13 @@ pub enum PlatformError {
     #[error("the folder's desktop.ini is not a regular file or is too large")]
     UnsupportedIni,
 
-    #[error("a different file already uses the icon name FoldRune needs")]
+    #[error("a different file already uses the icon name FolderHue needs")]
     IconCollision,
 
     #[error("the folder could not be changed: {0}")]
     Io(#[from] std::io::Error),
 
-    #[error("FoldRune's undo record for this folder could not be read")]
+    #[error("FolderHue's undo record for this folder could not be read")]
     JournalCorrupt,
 }
 

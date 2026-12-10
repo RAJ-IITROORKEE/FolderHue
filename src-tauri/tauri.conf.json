@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "FoldRune",
-  "version": "0.2.0",
-  "identifier": "org.foldrune.app",
+  "productName": "FolderHue",
+  "version": "0.3.0",
+  "identifier": "org.folderhue.app",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "FoldRune",
+        "title": "FolderHue",
         "width": 1040,
         "height": 760,
         "minWidth": 900,
@@ -48,10 +48,10 @@
         "installerHooks": "./windows/hooks.nsh"
       }
     },
-    "publisher": "FoldRune contributors",
-    "copyright": "Copyright 2026 FoldRune contributors. Licensed under Apache-2.0.",
+    "publisher": "FolderHue contributors",
+    "copyright": "Copyright 2026 FolderHue contributors. Licensed under Apache-2.0.",
     "shortDescription": "Lightweight, local-first folder customization",
-    "longDescription": "FoldRune gives folders their own color and icon. Local-first, no telemetry, no background services.",
+    "longDescription": "FolderHue gives folders their own color and icon. Local-first, no telemetry, no background services.",
     "homepage": "https://github.com/RAJ-IITROORKEE/FoldRune",
     "licenseFile": "../LICENSE",
     "resources": {

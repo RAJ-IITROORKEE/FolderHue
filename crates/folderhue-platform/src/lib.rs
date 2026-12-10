@@ -1,7 +1,7 @@
-//! FoldRune platform layer.
+//! FolderHue platform layer.
 //!
 //! - [`ini`]: byte-preserving `desktop.ini` editing (pure, platform independent).
-//! - [`journal`]: records of what FoldRune changed, so it can be undone.
+//! - [`journal`]: records of what FolderHue changed, so it can be undone.
 //! - [`windows`]: the Windows adapter that applies and removes folder icons.
 //!
 //! Only the Windows adapter contains `unsafe` (three documented Win32 calls).
@@ -14,11 +14,15 @@ pub mod windows;
 
 pub use error::PlatformError;
 
-/// Prefix of every file FoldRune creates inside a customized folder.
-pub const OWNED_PREFIX: &str = ".foldrune-";
+/// Prefix of every file FolderHue creates inside a customized folder.
+pub const OWNED_PREFIX: &str = ".folderhue-";
+
+/// Prefix used before the product was renamed from FoldRune (versions up to
+/// 0.2.0). Still recognized so those icons can be replaced and undone.
+pub const LEGACY_OWNED_PREFIX: &str = ".foldrune-";
 
 /// 64-bit FNV-1a, as 16 hex digits. Used to name icon files and to detect
-/// whether a file still has the content FoldRune wrote. It is a change
+/// whether a file still has the content FolderHue wrote. It is a change
 /// detector, not a security boundary.
 #[must_use]
 pub fn content_hash(bytes: &[u8]) -> String {

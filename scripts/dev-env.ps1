@@ -1,4 +1,4 @@
-# Session-only build environment for FoldRune (DEV_SETUP.md, AGENTS.md).
+# Session-only build environment for FolderHue (DEV_SETUP.md, AGENTS.md).
 #
 # Dot-source from a terminal already opened in the workspace root:
 #
@@ -9,7 +9,7 @@
 
 $root = (Get-Location).Path
 if (-not (Test-Path -LiteralPath (Join-Path $root 'AGENTS.md'))) {
-    throw 'Run this from the FoldRune workspace root (AGENTS.md not found here).'
+    throw 'Run this from the FolderHue workspace root (AGENTS.md not found here).'
 }
 
 $rootItem = Get-Item -LiteralPath $root
@@ -50,5 +50,5 @@ $env:TMP = $env:TEMP
 # workspace instead of the user profile.
 $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $root '.local\webview2'
 
-# FoldRune's own data (undo journal) for development runs.
-$env:FOLDRUNE_DATA_DIR = Join-Path $root '.local\appdata'
+# FolderHue's own data (undo journal) for development runs.
+$env:FOLDERHUE_DATA_DIR = Join-Path $root '.local\appdata'

@@ -1,6 +1,6 @@
 [package]
-name = "foldrune-platform"
-description = "FoldRune platform layer: desktop.ini editing, undo journal and the Windows folder-icon adapter."
+name = "folderhue-platform"
+description = "FolderHue platform layer: desktop.ini editing, undo journal and the Windows folder-icon adapter."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

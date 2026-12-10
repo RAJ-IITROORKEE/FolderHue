@@ -1,4 +1,4 @@
-use foldrune_core::{Emblem, StyleRecipe, PERMILLE_MAX};
+use folderhue_core::{Emblem, StyleRecipe, PERMILLE_MAX};
 use resvg::tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
 use resvg::usvg;
 
@@ -11,7 +11,7 @@ pub const MIN_RENDER_SIZE: u32 = 16;
 /// Largest image side this crate renders.
 pub const MAX_RENDER_SIZE: u32 = 1024;
 
-/// Sizes stored in a FoldRune `.ico`, smallest first.
+/// Sizes stored in a FolderHue `.ico`, smallest first.
 pub const ICO_SIZES: [u32; 7] = [16, 24, 32, 48, 64, 128, 256];
 
 /// Largest icon sheet: 12 columns by 20 rows.

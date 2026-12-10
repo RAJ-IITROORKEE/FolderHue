@@ -862,19 +862,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
-name = "foldhash"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
-
-[[package]]
-name = "foldrune"
-version = "0.2.0"
+name = "folderhue"
+version = "0.3.0"
 dependencies = [
- "foldrune-core",
- "foldrune-library",
- "foldrune-platform",
- "foldrune-render",
+ "folderhue-core",
+ "folderhue-library",
+ "folderhue-platform",
+ "folderhue-render",
  "rfd",
  "serde",
  "serde_json",
@@ -883,8 +877,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "foldrune-core"
-version = "0.2.0"
+name = "folderhue-core"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -892,12 +886,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "foldrune-library"
-version = "0.2.0"
+name = "folderhue-library"
+version = "0.3.0"
 
 [[package]]
-name = "foldrune-platform"
-version = "0.2.0"
+name = "folderhue-platform"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -906,16 +900,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "foldrune-render"
-version = "0.2.0"
+name = "folderhue-render"
+version = "0.3.0"
 dependencies = [
- "foldrune-core",
- "foldrune-library",
+ "folderhue-core",
+ "folderhue-library",
  "ico",
  "resvg",
  "thiserror 2.0.21",
  "tiny-skia",
 ]
+
+[[package]]
+name = "foldhash"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "foreign-types"

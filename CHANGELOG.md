@@ -1,12 +1,26 @@
 # Changelog
 
-All notable changes to FoldRune are recorded here. The format follows
+All notable changes to FolderHue (called FoldRune before 0.3.0) are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). Versions below 0.1.0 are previews without stability guarantees.
 
-## [0.2.0] - Unreleased
+## [0.3.0] - Unreleased
 
 Built and tested locally; not published yet.
+
+### Changed
+- **The product is now called FolderHue** (formerly FoldRune). The application, installer, right-click entry
+  ("Customize with FolderHue"), crates and environment variables use the new name.
+- New logo: a folder holding a hue ring.
+- New icon files in customized folders are named `.folderhue-<id>.ico`.
+
+### Compatibility
+- Folders customized by FoldRune 0.1.0 or 0.2.0 are still recognized, can be re-styled and can be undone:
+  the old `.foldrune-<id>.ico` names are accepted and old undo records are taken over on first use.
+- FolderHue installs next to an existing FoldRune installation; uninstall FoldRune to remove its
+  right-click entry.
+
+## [0.2.0] - 2026-12-10 (local build as FoldRune, never published)
 
 ### Added
 - Three more offline icon sets next to Lucide, 7,699 icons in total: Fluent Emoji (1,075 colored everyday

@@ -1,15 +1,15 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/foldrune-core",
-    "crates/foldrune-library",
-    "crates/foldrune-platform",
-    "crates/foldrune-render",
+    "crates/folderhue-core",
+    "crates/folderhue-library",
+    "crates/folderhue-platform",
+    "crates/folderhue-render",
     "src-tauri",
 ]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/RAJ-IITROORKEE/FoldRune"

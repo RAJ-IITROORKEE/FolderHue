@@ -1,6 +1,6 @@
-# Contributing to FoldRune
+# Contributing to FolderHue
 
-Thanks for your interest. FoldRune is pre-alpha, so the most useful contributions right now are bug reports
+Thanks for your interest. FolderHue is pre-alpha, so the most useful contributions right now are bug reports
 against the preview, design feedback on [DESIGN.md](DESIGN.md), and focused pull requests for the phase that is
 currently in progress (see [PLAN.md](PLAN.md)).
 

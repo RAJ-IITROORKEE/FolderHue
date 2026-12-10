@@ -1,4 +1,4 @@
-//! Pure FoldRune domain model.
+//! Pure FolderHue domain model.
 //!
 //! This crate performs no I/O and knows nothing about Tauri or Windows.
 //! Everything arriving from the UI or from files is treated as untrusted and
