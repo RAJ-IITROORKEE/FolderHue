@@ -19,7 +19,8 @@ use windows_sys::Win32::Storage::FileSystem::{
     FILE_ATTRIBUTE_SYSTEM,
 };
 use windows_sys::Win32::UI::Shell::{
-    SHChangeNotify, SHCNE_UPDATEDIR, SHCNE_UPDATEITEM, SHCNF_PATHW,
+    SHChangeNotify, SHGetSetFolderCustomSettings, FCSM_ICONFILE, FCS_FORCEWRITE, SHCNE_UPDATEDIR,
+    SHCNE_UPDATEITEM, SHCNF_PATHW, SHFOLDERCUSTOMSETTINGS,
 };
 
 use crate::ini::{is_owned_icon_name, IniDocument};
@@ -189,6 +190,22 @@ impl WindowsAdapter {
                     remove_if_content_is(&folder.join(&previous.icon_file), &previous.icon_hash);
             }
         }
+
+        if self.notify_shell {
+            // Explorer ignores change notifications for icons set through
+            // desktop.ini, but it refreshes at once when the icon is set with
+            // its own API. The API writes the same line FolderHue just wrote.
+            shell_set_folder_icon(&folder, Some(&icon_file));
+            // If it ever writes something different, remember what is really
+            // on disk so undo still recognizes the file as unchanged.
+            if let Ok(Some(ini)) = read_ini(&ini_path) {
+                let on_disk = content_hash(&ini.bytes);
+                if on_disk != record.written_ini_hash {
+                    let updated = record.with_icon(icon_file.clone(), icon_hash.clone(), on_disk);
+                    self.journal.save(&folder, &updated, None)?;
+                }
+            }
+        }
         self.refresh(&folder);
         Ok(())
     }
@@ -207,6 +224,7 @@ impl WindowsAdapter {
         let unchanged_since_apply = current_ini
             .as_ref()
             .is_some_and(|ini| content_hash(&ini.bytes) == record.written_ini_hash);
+        self.clear_icon_in_shell(&folder, current_ini.as_ref(), &record.icon_file);
         let outcome = if unchanged_since_apply {
             if record.ini_existed {
                 replace_file(&ini_path, &self.journal.original_ini(&folder)?)?;
@@ -252,10 +270,23 @@ impl WindowsAdapter {
         let Some(icon_file) = owned_icon else {
             return Ok(UndoOutcome::NothingToUndo);
         };
+        self.clear_icon_in_shell(folder, current_ini.as_ref(), &icon_file);
         remove_owned_line(ini_path, current_ini, &icon_file)?;
         remove_file(&folder.join(&icon_file))?;
         self.refresh(folder);
         Ok(UndoOutcome::RemovedOwnedChanges)
+    }
+
+    /// Removes the icon through the shell's API so Explorer shows the change
+    /// at once. Only done while `desktop.ini` still points at FolderHue's own
+    /// icon; the caller then restores the file's exact previous content.
+    fn clear_icon_in_shell(&self, folder: &Path, current_ini: Option<&IniFile>, icon_file: &str) {
+        let points_at_ours = current_ini.is_some_and(|ini| {
+            IniDocument::decode(&ini.bytes).owned_icon().as_deref() == Some(icon_file)
+        });
+        if self.notify_shell && points_at_ours {
+            shell_set_folder_icon(folder, None);
+        }
     }
 
     fn refresh(&self, folder: &Path) {
@@ -461,18 +492,59 @@ fn set_attributes(path: &Path, attributes: u32) -> Result<(), PlatformError> {
     Ok(())
 }
 
-/// Asks Explorer to re-read the folder's appearance. Explorer may still show
-/// a cached icon for a while; FolderHue never clears caches or restarts it.
+/// Sets (`Some`) or clears (`None`) a folder's icon with the shell's own
+/// folder-customization API. `icon_file` is a file name inside the folder.
+/// Explorer updates the folder's icon immediately when this API is used.
+/// Returns whether the shell accepted the call; failure is not fatal because
+/// FolderHue has already written `desktop.ini` itself.
+fn shell_set_folder_icon(folder: &Path, icon_file: Option<&str>) -> bool {
+    let folder_wide = to_wide(folder);
+    let mut icon_wide: Option<Vec<u16>> =
+        icon_file.map(|name| name.encode_utf16().chain(std::iter::once(0)).collect());
+    let icon_pointer = icon_wide
+        .as_mut()
+        .map_or(std::ptr::null_mut(), |buffer| buffer.as_mut_ptr());
+    let size = u32::try_from(std::mem::size_of::<SHFOLDERCUSTOMSETTINGS>()).unwrap_or(0);
+
+    // SAFETY: `SHFOLDERCUSTOMSETTINGS` is a plain C struct of integers and
+    // pointers, for which all-zero bytes are a valid value (null pointers,
+    // empty mask).
+    let mut settings: SHFOLDERCUSTOMSETTINGS = unsafe { std::mem::zeroed() };
+    settings.dwSize = size;
+    settings.dwMask = FCSM_ICONFILE;
+    settings.pszIconFile = icon_pointer;
+    settings.iIconIndex = 0;
+
+    // SAFETY: `settings` is fully initialized with its size set, as the API
+    // requires. `pszIconFile` is either null (clear the icon) or points to a
+    // NUL-terminated UTF-16 buffer owned by `icon_wide`, and `folder_wide` is
+    // a NUL-terminated UTF-16 path; both outlive the call. With
+    // `FCS_FORCEWRITE` the API only reads through these pointers.
+    let result = unsafe {
+        SHGetSetFolderCustomSettings(&mut settings, folder_wide.as_ptr(), FCS_FORCEWRITE)
+    };
+    result >= 0
+}
+
+/// Asks Explorer to re-read the folder and the view that lists it. This
+/// complements the folder-customization API; FolderHue never clears icon
+/// caches or restarts Explorer.
 fn notify_shell(folder: &Path) {
-    let wide = to_wide(folder);
-    for event in [SHCNE_UPDATEITEM, SHCNE_UPDATEDIR] {
+    let mut targets = vec![
+        (SHCNE_UPDATEITEM, to_wide(folder)),
+        (SHCNE_UPDATEDIR, to_wide(folder)),
+    ];
+    if let Some(parent) = folder.parent() {
+        targets.push((SHCNE_UPDATEDIR, to_wide(parent)));
+    }
+    for (event, wide) in &targets {
         // SAFETY: with `SHCNF_PATHW` the first item must point to a
         // NUL-terminated UTF-16 path, which `wide` is and remains for the
         // duration of the call. The second item is unused for these events
         // and may be null.
         unsafe {
             SHChangeNotify(
-                event as _,
+                *event as _,
                 SHCNF_PATHW,
                 wide.as_ptr().cast(),
                 std::ptr::null(),

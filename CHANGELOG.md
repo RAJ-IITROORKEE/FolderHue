@@ -11,8 +11,14 @@ Built and tested locally; not published yet.
 ### Changed
 - **The product is now called FolderHue** (formerly FoldRune). The application, installer, right-click entry
   ("Customize with FolderHue"), crates and environment variables use the new name.
-- New logo: a folder holding a hue ring.
+- New logo: a dark green folder carrying a vector (line) icon and a color ring.
 - New icon files in customized folders are named `.folderhue-<id>.ico`.
+
+### Fixed
+- Explorer now shows a folder's new icon right after **Apply**, and the normal icon right after **Remove
+  FolderHue icon**, instead of only after a refresh or restart. FolderHue registers the icon through
+  Windows' own folder-customization call (which refreshes Explorer) in addition to writing `desktop.ini`,
+  and also notifies the parent folder's view.
 
 ### Compatibility
 - Folders customized by FoldRune 0.1.0 or 0.2.0 are still recognized, can be re-styled and can be undone:

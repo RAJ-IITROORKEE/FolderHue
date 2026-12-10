@@ -271,6 +271,66 @@ fn icons_with_the_former_prefix_are_recognized_and_removed() {
     assert!(!folder.join(legacy_icon).exists());
 }
 
+/// With shell integration on (as in the real app) the folder must end up in
+/// exactly the same state as without it, and undo must still restore it.
+#[test]
+fn apply_and_undo_through_the_shell_api_keep_the_same_files() {
+    let sandbox = Sandbox::new("shell-api");
+    let app = WindowsAdapter::new(sandbox.root.join("shell-journal"));
+
+    let fresh = sandbox.folder("fresh");
+    let fresh_attributes = attributes(&fresh);
+    app.apply(&fresh, ICON_A).expect("apply");
+    let icons = owned_icons(&fresh);
+    assert_eq!(icons.len(), 1);
+    assert_eq!(
+        fs::read(ini(&fresh)).expect("ini"),
+        format!("[.ShellClassInfo]\r\nIconResource={},0\r\n", icons[0]).into_bytes()
+    );
+    assert_eq!(
+        attributes(&ini(&fresh)) & (HIDDEN | SYSTEM),
+        HIDDEN | SYSTEM
+    );
+    app.apply(&fresh, ICON_B).expect("apply a different icon");
+    assert_eq!(owned_icons(&fresh).len(), 1);
+    assert_eq!(app.undo(&fresh).expect("undo"), UndoOutcome::Restored);
+    assert!(!ini(&fresh).exists());
+    assert!(owned_icons(&fresh).is_empty());
+    assert_eq!(attributes(&fresh), fresh_attributes);
+
+    let existing = sandbox.folder("existing");
+    let original =
+        utf16("; note\r\n[.ShellClassInfo]\r\nInfoTip=Привет\r\n[ViewState]\r\nMode=4\r\n");
+    fs::write(ini(&existing), &original).expect("write");
+    app.apply(&existing, ICON_A).expect("apply");
+    let icons = owned_icons(&existing);
+    assert_eq!(
+        fs::read(ini(&existing)).expect("ini"),
+        utf16(&format!(
+            "; note\r\n[.ShellClassInfo]\r\nIconResource={},0\r\nInfoTip=Привет\r\n[ViewState]\r\nMode=4\r\n",
+            icons[0]
+        ))
+    );
+    assert_eq!(app.undo(&existing).expect("undo"), UndoOutcome::Restored);
+    assert_eq!(fs::read(ini(&existing)).expect("ini"), original);
+    assert!(owned_icons(&existing).is_empty());
+
+    let edited = sandbox.folder("edited");
+    app.apply(&edited, ICON_A).expect("apply");
+    let mut changed = fs::read(ini(&edited)).expect("ini");
+    changed.extend_from_slice(b"InfoTip=added later\r\n");
+    fs::write(ini(&edited), &changed).expect("external edit");
+    assert_eq!(
+        app.undo(&edited).expect("undo"),
+        UndoOutcome::RemovedOwnedChanges
+    );
+    assert_eq!(
+        fs::read(ini(&edited)).expect("ini"),
+        b"[.ShellClassInfo]\r\nInfoTip=added later\r\n"
+    );
+    assert!(owned_icons(&edited).is_empty());
+}
+
 #[test]
 fn failed_apply_leaves_the_folder_unchanged() {
     let sandbox = Sandbox::new("rollback");

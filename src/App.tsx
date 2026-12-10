@@ -302,18 +302,18 @@ export function App() {
         <header className="col-span-full flex items-center gap-2 px-0.5">
           <svg viewBox="0 0 256 256" className="size-5" aria-hidden="true">
             <path
-              d="M20 70a22 22 0 0 1 22-22h52a22 22 0 0 1 15.600 6.500L122 67h92a22 22 0 0 1 22 22v50H20z"
-              fill="#64748b"
+              d="M20 68a24 24 0 0 1 24-24h50a24 24 0 0 1 17 7l11 11h90a24 24 0 0 1 24 24v62H20z"
+              fill="#064e3b"
             />
-            <rect x="20" y="84" width="216" height="128" rx="26" fill="#1e293b" stroke="#64748b" strokeWidth="4" />
-            <g fill="none" strokeWidth="18">
-              <path d="M128 114A34 34 0 0 1 157.445 131" stroke="#f43f5e" />
-              <path d="M157.445 131A34 34 0 0 1 157.445 165" stroke="#f59e0b" />
-              <path d="M157.445 165A34 34 0 0 1 128 182" stroke="#22c55e" />
-              <path d="M128 182A34 34 0 0 1 98.555 165" stroke="#06b6d4" />
-              <path d="M98.555 165A34 34 0 0 1 98.555 131" stroke="#6366f1" />
-              <path d="M98.555 131A34 34 0 0 1 128 114" stroke="#d946ef" />
-            </g>
+            <rect x="20" y="98" width="216" height="118" rx="26" fill="#047857" />
+            <path
+              d="M72 181C72 141 122 173 122 133"
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="14"
+              strokeLinecap="round"
+            />
+            <circle cx="176" cy="157" r="24" fill="none" stroke="#fbbf24" strokeWidth="16" />
           </svg>
           <h1 className="text-sm font-semibold tracking-tight">FolderHue</h1>
           {info !== null && <span className="text-xs text-muted-foreground">v{info.version}</span>}

@@ -4,7 +4,7 @@
 //! - [`journal`]: records of what FolderHue changed, so it can be undone.
 //! - [`windows`]: the Windows adapter that applies and removes folder icons.
 //!
-//! Only the Windows adapter contains `unsafe` (three documented Win32 calls).
+//! Only the Windows adapter contains `unsafe` (four documented Win32 calls).
 
 mod error;
 pub mod ini;
