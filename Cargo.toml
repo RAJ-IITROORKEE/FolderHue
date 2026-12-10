@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/foldrune-core", "src-tauri"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+# Version requirements are semver ranges until the first approved
+# `cargo generate-lockfile`; Cargo.lock then pins exact versions and every
+# later command uses `--locked`.
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+# Starting point only. PERFORMANCE.md requires comparing opt-level s/z/3,
+# thin/fat LTO and panic strategy with measurements before settling.
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

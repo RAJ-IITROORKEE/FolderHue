@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-normalize-recipe"
+description = "Enables the normalize_recipe command without any pre-configured scope."
+commands.allow = ["normalize_recipe"]
+
+[[permission]]
+identifier = "deny-normalize-recipe"
+description = "Denies the normalize_recipe command without any pre-configured scope."
+commands.deny = ["normalize_recipe"]

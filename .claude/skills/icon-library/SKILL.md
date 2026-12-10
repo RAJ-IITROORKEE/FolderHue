@@ -1,0 +1,6 @@
+---
+name: icon-library
+description: Build a curated, licensed, compact icon catalog, safe imports, and privacy-conscious optional online search.
+---
+Read DESIGN.md and THIRD_PARTY_NOTICES.md. Use upstream Lucide, Tabler, Fluent official versioned data; record source/commit/license/hash/attribution and required license text. Curate ~100 initial icons then 500–1000, tags/categories/dedupe/lazy loading; no indiscriminate scraping, proprietary assets, unknown licenses, brand/trademark assets without review. Original folder silhouettes. Sanitize SVG with strict static subset and complexity/size limits; reject external refs, scripts, entities, foreignObject, animation; bound decoded PNG pixels, no browser raw markup. Render on Rust side. Offline default; online Iconify consent sends only typed query; host allowlist, bounded request/response, no paths, no telemetry, license checks and offline fallback. Test malformed content, oversized input, missing licenses and deduplication.
+Owner amendment 2026-12-10: fetching pinned icon packages from registry.npmjs.org is covered by the Standing Development Authorization (the Standing Development Authorization section of AGENTS.md); other download sources remain owner-gated.

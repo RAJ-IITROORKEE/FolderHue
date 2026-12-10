@@ -1,0 +1,6 @@
+---
+name: tauri-desktop
+description: Implement a minimal Tauri v2 Rust bridge and accessible thin React desktop UI with bounded resource use.
+---
+Read DESIGN.md, SECURITY.md and PERFORMANCE.md. Keep all privileged and domain logic in Rust. Typed commands with explicit authorization and limits; no arbitrary filesystem, shell or HTTP plugin access. Strict CSP, local content only, sanitized PNG preview, no raw SVG/HTML injection. Minimal npm packages and component selection; virtualized icon grid, lazy asset loading, cancel stale requests, keyboard accessibility, DPI/light/dark tests. Do not add telemetry, daemon, runtime Node or bundled browser. NSIS per-user and WebView2 bootstrapper mode after approval; no install or registry operations by agent. Measure entire process tree, not just executable. Test UI with mocked IPC and owner-approved guest smoke test. Verify current Tauri docs; pin versions.
+Owner amendment 2026-12-10: dependency installs, builds and mocked UI tests are covered by the Standing Development Authorization (the Standing Development Authorization section of AGENTS.md). NSIS bundling that downloads tools from unapproved destinations, installer execution and registry operations remain owner-gated.

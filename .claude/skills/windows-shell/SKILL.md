@@ -1,0 +1,6 @@
+---
+name: windows-shell
+description: Implement safe Windows folder icon application, restore, path validation and Explorer integration.
+---
+Read DESIGN.md and Microsoft official sources. Use native documented desktop.ini + relative unique ICO; preserve original encoding/unknown keys/attributes; no shell command string interpolation. Explicit folder selection; reject system/root/remote/reparse/ADS and races, validate identity before mutation. Stage, journal, atomically replace as supported, mark necessary hidden/system/read-only flags without clobber, SHChangeNotify, rollback on failure. Undo only app-owned deltas, conflict-safe recovery. Test mock/fixture paths with Unicode, spaces, existing desktop.ini and locked files. No real user folders, no registry writes/COM registration/Explorer restart by agent. Owner manually verifies guest Explorer and installer after approval. Classic menu later, modern packaged IExplorerCommand research only until tested.
+Owner amendment 2026-12-10: the Standing Development Authorization (the Standing Development Authorization section of AGENTS.md) covers building and fixture/mock tests only. Registry, COM, installer and real Explorer verification remain owner-gated.

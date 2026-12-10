@@ -1,0 +1,20 @@
+[package]
+name = "foldrune"
+description = "FoldRune desktop shell: thin Tauri bridge over the Rust core."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Tauri default features are kept for the first baseline measurement.
+# Audit with `cargo tree -e features` and trim before Phase 2 (PERFORMANCE.md).
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+foldrune-core = { path = "../crates/foldrune-core" }
+serde.workspace = true
+tauri = { version = "2", features = [] }
+
+[dev-dependencies]
+serde_json.workspace = true

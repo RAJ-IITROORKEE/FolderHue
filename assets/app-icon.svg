@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original FoldRune application icon source. Apache-2.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <path d="M28 76a16 16 0 0 1 16-16h56l20 22h92a16 16 0 0 1 16 16v14H28z" fill="#047857"/>
+  <rect x="28" y="96" width="200" height="112" rx="16" fill="#10b981"/>
+  <path d="M128 122v60M128 134l22 14M128 158l22 14" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
