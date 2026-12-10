@@ -1,4 +1,3 @@
-use foldrune_core::Rgb;
 use resvg::tiny_skia::Pixmap;
 use resvg::usvg;
 
@@ -59,16 +58,6 @@ impl Artwork {
         }
         let pixmap = Pixmap::decode_png(bytes).map_err(|_| RenderError::PngInvalid)?;
         Ok(Self::Raster(pixmap))
-    }
-
-    /// Builds a single-color stroke icon from a library icon body drawn on a
-    /// 24x24 grid (the Lucide and Tabler convention). The body goes through the
-    /// same checks as imported SVG.
-    pub fn from_stroke_icon(body: &str, color: Rgb) -> Result<Self, RenderError> {
-        let svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="{color}" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{body}</svg>"#
-        );
-        Self::from_svg(svg.as_bytes())
     }
 
     /// Width and height in the artwork's own units.

@@ -8,8 +8,11 @@ use foldrune_core::Rgb;
 /// Side of the design canvas all templates are drawn on.
 pub(crate) const CANVAS: f32 = 256.0;
 
+/// Template that draws no folder at all: the icon alone represents the folder.
+pub const ICON_ONLY: &str = "none";
+
 /// Identifiers of the built-in templates, in display order.
-pub const TEMPLATE_IDS: [&str; 3] = ["classic", "sharp", "pocket"];
+pub const TEMPLATE_IDS: [&str; 4] = ["classic", "sharp", "pocket", ICON_ONLY];
 
 /// Returns the SVG for a template, or `None` for an unknown identifier.
 pub(crate) fn svg(template_id: &str, primary: Rgb, accent: Rgb) -> Option<String> {
@@ -32,6 +35,7 @@ pub(crate) fn svg(template_id: &str, primary: Rgb, accent: Rgb) -> Option<String
 <path d="M24 132a14 14 0 0 1 14-14h50a14 14 0 0 0 9.9-4.1l7.8-7.8a14 14 0 0 1 9.9-4.1h102.4a14 14 0 0 1 14 14v86a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14z" fill="url(#front)"/>"#,
             paper = mix(WHITE, accent, 60),
         ),
+        ICON_ONLY => String::new(),
         _ => return None,
     };
     Some(format!(

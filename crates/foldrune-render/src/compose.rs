@@ -109,9 +109,16 @@ fn render_pixmap(
         &mut pixmap.as_mut(),
     );
 
-    if let Some(emblem) = recipe.emblem() {
-        let artwork = emblem_art.ok_or(RenderError::EmblemMissing)?;
-        draw_emblem(&mut pixmap, emblem, artwork);
+    match recipe.emblem() {
+        Some(emblem) => {
+            let artwork = emblem_art.ok_or(RenderError::EmblemMissing)?;
+            draw_emblem(&mut pixmap, emblem, artwork);
+        }
+        // Without a folder shape there would be nothing to see.
+        None if recipe.template_id() == templates::ICON_ONLY => {
+            return Err(RenderError::IconRequired)
+        }
+        None => {}
     }
     Ok(pixmap)
 }

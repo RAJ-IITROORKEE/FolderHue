@@ -17,7 +17,7 @@ pub use compose::{
     render_ico, render_icon_sheet, render_png, ICO_SIZES, MAX_RENDER_SIZE, MIN_RENDER_SIZE,
 };
 pub use error::RenderError;
-pub use templates::TEMPLATE_IDS;
+pub use templates::{ICON_ONLY, TEMPLATE_IDS};
 
 /// Hard limits for untrusted input (DESIGN.md, "Untrusted SVG").
 pub mod limits {

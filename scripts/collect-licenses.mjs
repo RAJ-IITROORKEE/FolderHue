@@ -19,8 +19,18 @@ const OUTPUT_FILE = "THIRD_PARTY_LICENSES.txt";
 const LICENSE_FILE_PATTERN = /^(licen[sc]e|copying|notice|unlicense)([-._].*)?$/i;
 const MAX_LICENSE_FILE_BYTES = 256 * 1024;
 
-// npm packages whose code is bundled into the shipped JavaScript.
-const BUNDLED_NPM_PACKAGES = ["react", "react-dom", "scheduler", "@tauri-apps/api"];
+// Build-time npm packages whose output is nevertheless part of the shipped
+// files (Tailwind's base styles end up in the CSS bundle).
+const EXTRA_SHIPPED_NPM_PACKAGES = ["tailwindcss"];
+
+/** npm packages bundled into the shipped UI: every non-dev package in the lockfile. */
+function bundledNpmPackages() {
+  const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
+  const names = Object.entries(lock.packages)
+    .filter(([path, entry]) => path.startsWith("node_modules/") && !path.includes("/node_modules/", 13) && !entry.dev)
+    .map(([path]) => path.slice("node_modules/".length));
+  return [...new Set([...names, ...EXTRA_SHIPPED_NPM_PACKAGES])].sort();
+}
 
 const texts = new Map();
 
@@ -70,8 +80,8 @@ function rustPackages() {
 }
 
 function npmPackages() {
-  return BUNDLED_NPM_PACKAGES.map((name) => {
-    const directory = join("node_modules", name);
+  return bundledNpmPackages().map((name) => {
+    const directory = join("node_modules", ...name.split("/"));
     if (!existsSync(directory)) {
       throw new Error(`Missing npm package: ${name}. Run npm ci --ignore-scripts first.`);
     }

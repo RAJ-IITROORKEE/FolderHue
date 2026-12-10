@@ -61,3 +61,36 @@ Notes:
 Rendering times were only observed in an unoptimized debug build (256 px preview about 40 ms, full icon about
 60-90 ms, 54-icon sheet about 256 ms) and are **not** benchmark results; release-build render benchmarks are
 still to be done.
+
+## 2026-12-10 — v0.2.0 (four icon sets, icon-only style, redesigned interface)
+
+Same machine, method and caveats as above: the owner's PC in active use (browser with video playing, and
+for part of the session a slicer application), warm starts only. Build:
+`npm run tauri -- build --bundles nsis -- --locked`. Tool: `scripts/measure-baseline.ps1`.
+
+| Metric | Result | Target | Status |
+|---|---|---|---|
+| NSIS installer (`FoldRune_0.2.0_x64-setup.exe`) | 5,159,663 bytes (4.92 MiB) | <= 10 MiB | passes |
+| Release executable | 17,040,384 bytes (16.25 MiB) | <= 25 MiB installed | passes |
+| Frontend bundle | JS 363.48 kB (117.07 kB gzip), CSS 29.19 kB | - | +137 kB JS over v0.1.0 |
+| Warm startup, 20 runs | median 793 ms, p95 959 ms, min 684 ms, max 1187 ms | median <= 500 ms, p95 <= 900 ms | **fails** |
+| Idle private working set, 7 processes, run 1 | 144.7 MiB (app 5.2, WebView2 139.5) | <= 150 MiB | passes narrowly |
+| Idle private working set, run 2 (after removing a drop-shadow) | 141.8 MiB (app 4.8, WebView2 137.0) | <= 150 MiB | passes narrowly |
+| Idle private bytes (commit) | 204.4 / 200.3 MiB | (context) | - |
+| Processes left 2 s after exit | 0 in 25 runs | 0 | passes in these runs |
+
+Startup samples (ms): 840, 714, 716, 722, 780, 1187, 793, 696, 750, 702, 959, 865, 684, 820, 932, 869, 824, 825, 814, 731.
+A second set of 5 runs after the drop-shadow change: 851, 920, 680, 868, 860 (median 860).
+
+Regression against v0.1.0 (99.4 MiB idle, 491 ms median startup):
+- Idle memory +42 to +45 MiB. By process, the WebView2 GPU process went from 35.5 to 64.4-64.6 MiB and the
+  renderer from 20.6 to 33.9-34.6 MiB; the Rust process is unchanged at about 5 MiB. The cause was not
+  isolated. Candidates: the larger window, the Tailwind/Radix interface (about 110 tooltip instances,
+  transitions), and the larger JavaScript bundle. Removing the preview's drop-shadow filter changed nothing
+  measurable. The icon catalogs are not the cause: they are file-backed text in the executable.
+- Startup +0.3 s: larger executable and JavaScript bundle; machine load differed between sessions, so the
+  size of the regression is uncertain, but the 500 ms target is clearly missed.
+
+Render times in an optimized build, single observations from `cargo run --release -p foldrune-render --example preview`
+(not a statistical benchmark): 256 px preview 3.7-4.3 ms (target <= 40 ms), full seven-size icon 6.6-8.7 ms
+(target <= 150 ms), 54-icon thumbnail sheet 23-33 ms.

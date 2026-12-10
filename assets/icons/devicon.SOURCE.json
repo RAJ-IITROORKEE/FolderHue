@@ -1,0 +1,33 @@
+{
+  "collection": "devicon",
+  "title": "Devicon",
+  "package": "devicon",
+  "version": "2.18.0",
+  "registry": "https://registry.npmjs.org/",
+  "upstream": "https://github.com/devicons/devicon",
+  "license": "MIT",
+  "icons": 642,
+  "skipped": {
+    "content": [
+      "antigravity",
+      "argocd",
+      "bootstrap",
+      "cordova",
+      "jekyll",
+      "lovable",
+      "maven",
+      "memcached",
+      "renpy",
+      "towergit",
+      "vscode"
+    ],
+    "size": [
+      "linux",
+      "llvm",
+      "nano",
+      "zustand"
+    ]
+  },
+  "catalogSha256": "6f156b23fbfad9e9733b96df7a43b3332854b3e4020d88c7349902e4d5f44e51",
+  "modifications": "One colored variant per logo (original, else plain, else line); SVG wrapper removed, root drawing attributes moved to a group, whitespace collapsed; artwork unchanged."
+}

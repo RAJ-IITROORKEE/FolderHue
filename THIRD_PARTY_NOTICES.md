@@ -49,3 +49,47 @@ Exact versions are pinned in `Cargo.lock` and `package-lock.json`. Licenses belo
 - Rust, Windows MSVC target: 271 crates, all from crates.io, every declared license expression satisfiable
   within the D-012 allowlist (checked from `cargo metadata`; cargo-deny still not run).
 - `THIRD_PARTY_LICENSES.txt` regenerated: 276 entries, 166 distinct license texts, including the Lucide license.
+
+## Dependency record (2026-12-10, v0.2.0)
+
+### Added direct dependencies (all from registry.npmjs.org)
+| Package | Version | License | Purpose | Shipped |
+|---|---|---|---|---|
+| @radix-ui/react-tooltip | 1.4.4 | MIT | tooltips | yes (bundled JS) |
+| @radix-ui/react-slider | 1.6.4 | MIT | sliders | yes |
+| @radix-ui/react-tabs | 1.2.4 | MIT | segmented controls | yes |
+| class-variance-authority | 0.7.1 | Apache-2.0 | component variants | yes |
+| clsx | 2.1.1 | MIT | class names | yes |
+| tailwind-merge | 3.7.3 | MIT | class names | yes |
+| lucide-react | 1.89.0 | ISC | interface icons | yes (used icons only) |
+| tailwindcss, @tailwindcss/vite | 4.3.5 | MIT | styling (build tool; its base styles are in the CSS) | CSS only |
+| devicon | 2.18.0 | MIT | icon source (dev dependency) | icons only |
+| simple-icons | 16.40.0 | CC0-1.0 | icon source (dev dependency) | icons only |
+| @iconify-json/fluent-emoji-flat | 1.2.6 | MIT | icon source (dev dependency) | icons only |
+
+The interface components in `src/components/ui/` are written for this project in the style of shadcn/ui
+(MIT); no shadcn/ui source files were downloaded.
+
+### Bundled icons
+| Set | Version | License | Icons | Notes |
+|---|---|---|---|---|
+| Lucide | 1.89.0 | ISC | 2,505 | brand filter excludes one icon |
+| Fluent Emoji (flat) | Iconify package 1.2.6 | MIT, Copyright (c) Microsoft Corporation | 1,075 | categories Objects, Activities, Travel & Places, Symbols, Animals & Nature, Food & Drink. The Iconify package carries no license text, so `assets/icons/fluent-emoji.LICENSE` is the standard MIT text with upstream's copyright line and a link to upstream's LICENSE |
+| Devicon | 2.18.0 | MIT, Copyright (c) 2015 konpa | 642 | one colored variant per logo; 15 skipped (content the app's SVG checks refuse, or over 96 KB) |
+| Simple Icons | 16.40.0 | CC0-1.0 | 3,477 | license and upstream disclaimer in `assets/icons/simple-icons.LICENSE` |
+
+Each set's exact provenance, skipped icons and catalog hash are in `assets/icons/<set>.SOURCE.json`. Artwork
+is unmodified (wrapper elements removed, whitespace collapsed). `cargo test` checks that every bundled icon
+passes the same SVG checks as an imported file.
+
+**Trademarks.** Devicon and Simple Icons contain logos that are trademarks of their owners, and Simple Icons
+notes that some brands have their own usage guidelines. The copyright licenses above do not grant trademark
+rights. FoldRune bundles the logos by owner decision (D-037) for labelling the user's own folders, states in
+the README and the interface that logos are trademarks of their owners, and will remove a logo on request.
+
+### Transitive review
+- npm: all packages from registry.npmjs.org; licenses MIT, ISC, Apache-2.0, BSD, 0BSD, MIT-0, CC0-1.0,
+  BlueOak-1.0.0, MPL-2.0 (build tools only) and CC-BY-4.0 (build-time data, not shipped). Install scripts are
+  declared only by `esbuild` and `fsevents` and were not run.
+- `THIRD_PARTY_LICENSES.txt` regenerated: 316 entries, 176 distinct license texts, now covering every
+  non-development npm package and all four icon sets.

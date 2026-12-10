@@ -4,9 +4,32 @@ All notable changes to FoldRune are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). Versions below 0.1.0 are previews without stability guarantees.
 
-## [0.1.0] - Unreleased
+## [0.2.0] - Unreleased
 
-First version that customizes folders. Built and tested locally; not published yet.
+Built and tested locally; not published yet.
+
+### Added
+- Three more offline icon sets next to Lucide, 7,699 icons in total: Fluent Emoji (1,075 colored everyday
+  icons), Devicon (642 colored language and tool logos) and Simple Icons (3,477 brand logos with brand colors).
+  Search covers all sets or one, by name and tag.
+- **Icon-only style**: the chosen icon or imported image alone becomes the folder's icon, without a folder shape.
+- Color presets: 11 hues in five medium-to-dark shades; the tab color follows the folder color.
+- Brand-color and quick color choices for single-color icons.
+- Redesigned interface: one dark theme with shadcn-style components (Tailwind CSS, Radix UI), tooltips,
+  segmented controls, a search bar with clear button, smooth transitions, and a dark/light preview background.
+
+### Changed
+- Icon names may start with a digit or contain underscores (needed for brand names).
+- The window is larger (1040 x 760) to fit the new controls.
+
+### Known limitations
+- Idle memory rose from 99 MiB to about 142-145 MiB and warm startup from about 0.5 s to about 0.8 s with
+  the new interface; both need optimization work.
+- Logos are trademarks of their owners; see the README.
+
+## [0.1.0] - 2026-12-10 (local build, never published)
+
+First version that customizes folders.
 
 ### Added
 - Rendering engine (`foldrune-render`): three original folder shapes, folder and tab colors, icon overlay with

@@ -1,15 +1,14 @@
 //! Integration tests for the rendering engine: composition, determinism,
 //! ICO structure and rejection of hostile imports.
 
-use foldrune_core::{EmblemInput, EmblemSource, RecipeInput, Rgb, StyleRecipe, SCHEMA_VERSION};
+use foldrune_core::{EmblemInput, EmblemSource, RecipeInput, StyleRecipe, SCHEMA_VERSION};
 use foldrune_render::{
-    limits, render_ico, render_icon_sheet, render_png, Artwork, RenderError, ICO_SIZES,
+    limits, render_ico, render_icon_sheet, render_png, Artwork, RenderError, ICON_ONLY, ICO_SIZES,
     TEMPLATE_IDS,
 };
 use tiny_skia::Pixmap;
 
-const STAR_BODY: &str =
-    r#"<path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.500-4.500-6.500 4.500 2-7.500L2 9h7z"/>"#;
+const STAR_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.500-4.500-6.500 4.500 2-7.500L2 9h7z"/></svg>"##;
 
 fn recipe(template_id: &str, emblem: Option<EmblemInput>) -> StyleRecipe {
     StyleRecipe::try_from(RecipeInput {
@@ -36,15 +35,7 @@ fn emblem(x: u16, y: u16, scale: u16) -> EmblemInput {
 }
 
 fn white_star() -> Artwork {
-    Artwork::from_stroke_icon(
-        STAR_BODY,
-        Rgb {
-            r: 255,
-            g: 255,
-            b: 255,
-        },
-    )
-    .expect("star icon is valid")
+    Artwork::from_svg(STAR_SVG.as_bytes()).expect("star icon is valid")
 }
 
 fn decode(png: &[u8]) -> Pixmap {
@@ -57,7 +48,7 @@ fn alpha_at(pixmap: &Pixmap, x: u32, y: u32) -> u8 {
 
 #[test]
 fn renders_every_template_with_transparent_corners() {
-    for template_id in TEMPLATE_IDS {
+    for template_id in TEMPLATE_IDS.into_iter().filter(|id| *id != ICON_ONLY) {
         let png = render_png(&recipe(template_id, None), None, 256).expect("template renders");
         let pixmap = decode(&png);
         assert_eq!((pixmap.width(), pixmap.height()), (256, 256));
@@ -72,6 +63,74 @@ fn renders_every_template_with_transparent_corners() {
             "{template_id}: body must be opaque"
         );
     }
+}
+
+#[test]
+fn icon_only_style_draws_just_the_icon_and_requires_one() {
+    assert_eq!(
+        render_png(&recipe(ICON_ONLY, None), None, 64),
+        Err(RenderError::IconRequired)
+    );
+
+    let star = white_star();
+    let png = render_png(
+        &recipe(ICON_ONLY, Some(emblem(500, 500, 900))),
+        Some(&star),
+        256,
+    )
+    .expect("renders");
+    let pixmap = decode(&png);
+    assert_eq!(
+        alpha_at(&pixmap, 2, 2),
+        0,
+        "no folder shape behind the icon"
+    );
+    let opaque = pixmap
+        .pixels()
+        .iter()
+        .filter(|pixel| pixel.alpha() > 0)
+        .count();
+    assert!(opaque > 500, "the icon is drawn");
+    assert!(opaque < 256 * 256 / 4, "only the outline is drawn");
+}
+
+/// Every bundled icon must pass the same checks as an imported SVG, in every
+/// collection, so a broken or unsafe icon can never ship.
+#[test]
+fn every_bundled_icon_is_accepted_and_has_a_size() {
+    let mut failures = Vec::new();
+    let mut checked = 0;
+    for collection in foldrune_library::collections() {
+        let count = foldrune_library::icon_count(collection.id).expect("known collection");
+        let mut offset = 0;
+        while offset < count {
+            let page = foldrune_library::search(
+                Some(collection.id),
+                "",
+                offset,
+                foldrune_library::MAX_PAGE_SIZE,
+            );
+            for icon in &page.items {
+                let svg = icon.entry.to_svg(collection.style, "#888888");
+                match Artwork::from_svg(svg.as_bytes()) {
+                    Ok(artwork) if artwork.size().0 > 0.0 && artwork.size().1 > 0.0 => {}
+                    Ok(_) => failures.push(format!("{}/{}: empty", collection.id, icon.entry.name)),
+                    Err(error) => {
+                        failures.push(format!("{}/{}: {error}", collection.id, icon.entry.name));
+                    }
+                }
+                checked += 1;
+            }
+            offset += page.items.len().max(1);
+        }
+    }
+    assert!(checked > 7000, "checked {checked} icons");
+    assert!(
+        failures.is_empty(),
+        "{} icons rejected:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
 }
 
 #[test]

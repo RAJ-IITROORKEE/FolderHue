@@ -12,7 +12,7 @@ use foldrune_library as library;
 use foldrune_platform::windows::UndoOutcome;
 use foldrune_platform::PlatformError;
 use foldrune_render::{self as render, Artwork, RenderError};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tauri::ipc::Response;
 use tauri::{State, WebviewWindow};
 
@@ -43,8 +43,12 @@ impl StartupClock {
 pub struct CollectionView {
     id: &'static str,
     title: &'static str,
+    /// Short label for the collection picker.
+    label: &'static str,
     license: &'static str,
     source_url: &'static str,
+    /// `stroke`, `fill` or `color`.
+    style: &'static str,
 }
 
 #[derive(Debug, Serialize)]
@@ -105,7 +109,27 @@ impl From<PlatformError> for IpcError {
 #[serde(rename_all = "camelCase")]
 pub struct IconPage {
     total: usize,
-    names: Vec<&'static str>,
+    icons: Vec<IconView>,
+}
+
+/// One search result.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IconView {
+    collection: &'static str,
+    name: &'static str,
+    /// `stroke`, `fill` or `color`.
+    style: &'static str,
+    /// Suggested color (a brand color) for icons drawn in one color.
+    color: Option<&'static str>,
+}
+
+/// Identifies a library icon in a request.
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct IconKey {
+    collection: String,
+    name: String,
 }
 
 /// Outcome of applying or undoing on one folder.
@@ -131,13 +155,14 @@ pub fn app_info() -> AppInfo {
         name: "FoldRune",
         version: env!("CARGO_PKG_VERSION"),
         templates: &render::TEMPLATE_IDS,
-        collections: library::COLLECTIONS
-            .iter()
+        collections: library::collections()
             .map(|collection| CollectionView {
                 id: collection.id,
                 title: collection.title,
+                label: collection.label,
                 license: collection.license,
                 source_url: collection.source_url,
+                style: collection.style.id(),
             })
             .collect(),
     }
@@ -174,38 +199,58 @@ pub fn render_preview(
     Ok(Response::new(png))
 }
 
-/// Searches the bundled icon library.
-#[tauri::command]
-pub fn search_icons(query: String, offset: usize, limit: usize) -> IconPage {
-    let page = library::search(&query, offset, limit);
+/// Searches the bundled icon library: one collection, or all of them when
+/// `collection` is `null`.
+#[tauri::command(async)]
+pub fn search_icons(
+    collection: Option<String>,
+    query: String,
+    offset: usize,
+    limit: usize,
+) -> IconPage {
+    let page = library::search(collection.as_deref(), &query, offset, limit);
     IconPage {
         total: page.total,
-        names: page.items.iter().map(|entry| entry.name).collect(),
+        icons: page
+            .items
+            .iter()
+            .map(|icon| IconView {
+                collection: icon.collection.id,
+                name: icon.entry.name,
+                style: icon.collection.style.id(),
+                color: icon.entry.suggested_color,
+            })
+            .collect(),
     }
 }
 
-/// Renders thumbnails for a page of library icons as one PNG grid.
+/// Renders thumbnails for a page of library icons as one PNG grid. `color`
+/// is used for icons drawn in one color; full-color icons keep their own.
 #[tauri::command(async)]
 pub fn icon_sheet(
-    names: Vec<String>,
+    icons: Vec<IconKey>,
     cell: u32,
     columns: u32,
     color: String,
 ) -> Result<Response, IpcError> {
-    if names.len() > library::MAX_PAGE_SIZE {
+    if icons.len() > library::MAX_PAGE_SIZE {
         return Err(RenderError::UnsupportedSize.into());
     }
     let color = Rgb::parse_hex(&color)?;
-    let icons = names
+    let artwork = icons
         .iter()
-        .map(|name| {
-            let entry = library::find(library::LUCIDE, name).ok_or(RenderError::EmblemMissing)?;
-            Artwork::from_stroke_icon(entry.body, color)
-        })
+        .map(|icon| library_artwork(&icon.collection, &icon.name, color))
         .collect::<Result<Vec<_>, _>>()?;
     Ok(Response::new(render::render_icon_sheet(
-        &icons, cell, columns,
+        &artwork, cell, columns,
     )?))
+}
+
+/// Builds the artwork of a library icon, tinted where the icon allows it.
+fn library_artwork(collection: &str, name: &str, color: Rgb) -> Result<Artwork, RenderError> {
+    let icon = library::find(collection, name).ok_or(RenderError::EmblemMissing)?;
+    let svg = icon.entry.to_svg(icon.collection.style, &color.to_string());
+    Artwork::from_svg(svg.as_bytes())
 }
 
 /// Lets the user pick an SVG or PNG file, validates it and keeps it for this
@@ -393,8 +438,7 @@ fn emblem_artwork(state: &AppState, recipe: &StyleRecipe) -> Result<Option<Artwo
     };
     let artwork = match emblem.source() {
         EmblemSource::Library { collection, name } => {
-            let entry = library::find(collection, name).ok_or(RenderError::EmblemMissing)?;
-            Artwork::from_stroke_icon(entry.body, emblem.color())?
+            library_artwork(collection, name, emblem.color())?
         }
         EmblemSource::Custom { id } => {
             let bytes = state
@@ -577,32 +621,91 @@ mod tests {
         );
     }
 
+    fn key(collection: &str, name: &str) -> IconKey {
+        IconKey {
+            collection: collection.to_owned(),
+            name: name.to_owned(),
+        }
+    }
+
     #[test]
-    fn search_icons_is_bounded() {
-        let page = search_icons("star".to_owned(), 0, usize::MAX);
+    fn search_icons_is_bounded_and_describes_results() {
+        let page = search_icons(Some("lucide".to_owned()), "star".to_owned(), 0, usize::MAX);
         assert!(page.total >= 1);
-        assert!(page.names.len() <= library::MAX_PAGE_SIZE);
-        assert_eq!(page.names.first(), Some(&"star"));
+        assert!(page.icons.len() <= library::MAX_PAGE_SIZE);
+        assert_eq!(
+            page.icons.first(),
+            Some(&IconView {
+                collection: "lucide",
+                name: "star",
+                style: "stroke",
+                color: None
+            })
+        );
+
+        let everywhere = search_icons(None, "autocad".to_owned(), 0, 10);
+        assert_eq!(
+            everywhere.icons.first(),
+            Some(&IconView {
+                collection: "simple-icons",
+                name: "autocad",
+                style: "fill",
+                color: Some("#e51050")
+            })
+        );
+        assert_eq!(
+            search_icons(Some("unknown".to_owned()), String::new(), 0, 10).total,
+            0
+        );
     }
 
     #[test]
     fn icon_sheet_rejects_unknown_icons_and_bad_colors() {
-        let unknown = icon_sheet(vec!["no-such-icon".to_owned()], 32, 4, "#888888".to_owned());
+        let gray = || "#888888".to_owned();
+        let unknown_name = icon_sheet(vec![key("lucide", "no-such-icon")], 32, 4, gray());
         assert_eq!(
-            unknown.err().map(|error| error.code),
+            unknown_name.err().map(|error| error.code),
             Some("emblem_missing")
         );
-        let bad_color = icon_sheet(vec!["star".to_owned()], 32, 4, "gray".to_owned());
+        let unknown_collection = icon_sheet(vec![key("nope", "star")], 32, 4, gray());
+        assert_eq!(
+            unknown_collection.err().map(|error| error.code),
+            Some("emblem_missing")
+        );
+        let bad_color = icon_sheet(vec![key("lucide", "star")], 32, 4, "gray".to_owned());
         assert_eq!(
             bad_color.err().map(|error| error.code),
             Some("invalid_color")
         );
-        assert!(icon_sheet(
-            vec!["star".to_owned(), "folder".to_owned()],
-            32,
-            4,
-            "#888888".to_owned()
-        )
-        .is_ok());
+
+        let mixed = vec![
+            key("lucide", "star"),
+            key("devicon", "python"),
+            key("simple-icons", "blender"),
+            key("fluent-emoji", "framed-picture"),
+        ];
+        assert!(icon_sheet(mixed, 32, 4, gray()).is_ok());
+    }
+
+    #[test]
+    fn icon_only_recipes_need_an_icon() {
+        let root = sandbox("icon-only");
+        let state =
+            AppState::new(WindowsAdapter::new(root.join("journal")).without_shell_notifications());
+        let mut icon_only = recipe(None);
+        icon_only.template_id = render::ICON_ONLY.to_owned();
+        assert_eq!(
+            apply_to_folders(&state, icon_only, Vec::new())
+                .err()
+                .map(|error| error.code),
+            Some("icon_required")
+        );
+
+        let mut with_logo = recipe(Some(emblem(EmblemSource::Library {
+            collection: "devicon".to_owned(),
+            name: "python".to_owned(),
+        })));
+        with_logo.template_id = render::ICON_ONLY.to_owned();
+        assert!(apply_to_folders(&state, with_logo, Vec::new()).is_ok());
     }
 }

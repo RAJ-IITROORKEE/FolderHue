@@ -98,9 +98,7 @@ impl TryFrom<EmblemInput> for Emblem {
 
     fn try_from(input: EmblemInput) -> Result<Self, Self::Error> {
         if let EmblemSource::Library { collection, name } = &input.source {
-            if !is_valid_slug(collection, MAX_ICON_NAME_LEN)
-                || !is_valid_slug(name, MAX_ICON_NAME_LEN)
-            {
+            if !is_valid_slug(collection, MAX_ICON_NAME_LEN) || !is_valid_icon_name(name) {
                 return Err(RecipeError::InvalidEmblemSource);
             }
         }
@@ -173,6 +171,19 @@ impl TryFrom<RecipeInput> for StyleRecipe {
             emblem: input.emblem.map(Emblem::try_from).transpose()?,
         })
     }
+}
+
+/// Lowercase ASCII letters, digits, hyphens and underscores, starting with a
+/// letter or digit (brand names such as `1password` start with a digit).
+fn is_valid_icon_name(candidate: &str) -> bool {
+    let bytes = candidate.as_bytes();
+    let starts_alphanumeric = bytes
+        .first()
+        .is_some_and(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit());
+    let allowed_characters = bytes.iter().all(|byte| {
+        byte.is_ascii_lowercase() || byte.is_ascii_digit() || *byte == b'-' || *byte == b'_'
+    });
+    starts_alphanumeric && allowed_characters && bytes.len() <= MAX_ICON_NAME_LEN
 }
 
 /// Lowercase ASCII letters, digits and hyphens, starting with a letter.
@@ -344,7 +355,16 @@ mod tests {
     #[test]
     fn rejects_invalid_library_references() {
         let too_long = "a".repeat(MAX_ICON_NAME_LEN + 1);
-        let invalid_names = ["", "Star", "../star", "star.svg", "a b", too_long.as_str()];
+        let invalid_names = [
+            "",
+            "Star",
+            "../star",
+            "star.svg",
+            "a b",
+            "-star",
+            "_star",
+            too_long.as_str(),
+        ];
         for name in invalid_names {
             let input = RecipeInput {
                 emblem: Some(EmblemInput {
@@ -360,6 +380,26 @@ mod tests {
                 StyleRecipe::try_from(input),
                 Err(RecipeError::InvalidEmblemSource),
                 "icon name {name:?} must be rejected"
+            );
+        }
+    }
+
+    #[test]
+    fn accepts_icon_names_with_digits_and_underscores() {
+        for name in ["1password", "c", "dot-net", "folder_open", "3m"] {
+            let input = RecipeInput {
+                emblem: Some(EmblemInput {
+                    source: EmblemSource::Library {
+                        collection: "simple-icons".to_owned(),
+                        name: name.to_owned(),
+                    },
+                    ..valid_emblem()
+                }),
+                ..valid_input()
+            };
+            assert!(
+                StyleRecipe::try_from(input).is_ok(),
+                "icon name {name:?} must be accepted"
             );
         }
     }

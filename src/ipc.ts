@@ -30,11 +30,17 @@ export interface Recipe {
   emblem: Emblem | null;
 }
 
+/** How a library icon is drawn: one chosen color (`stroke`, `fill`) or its own colors (`color`). */
+export type IconStyle = "stroke" | "fill" | "color";
+
 export interface CollectionInfo {
   id: string;
   title: string;
+  /** Short label for the collection picker. */
+  label: string;
   license: string;
   sourceUrl: string;
+  style: IconStyle;
 }
 
 export interface AppInfo {
@@ -49,9 +55,18 @@ export interface IpcError {
   message: string;
 }
 
+/** One icon in a search result. */
+export interface IconView {
+  collection: string;
+  name: string;
+  style: IconStyle;
+  /** Suggested color (a brand color) for icons drawn in one color. */
+  color: string | null;
+}
+
 export interface IconPage {
   total: number;
-  names: string[];
+  icons: IconView[];
 }
 
 export interface FolderView {
@@ -101,13 +116,28 @@ export async function renderPreview(recipe: Recipe, size: number): Promise<strin
   return toImageUrl(await invoke<ArrayBuffer>("render_preview", { recipe, size }));
 }
 
-export function searchIcons(query: string, offset: number, limit: number): Promise<IconPage> {
-  return invoke<IconPage>("search_icons", { query, offset, limit });
+/** Searches one collection, or all of them when `collection` is `null`. */
+export function searchIcons(
+  collection: string | null,
+  query: string,
+  offset: number,
+  limit: number,
+): Promise<IconPage> {
+  return invoke<IconPage>("search_icons", { collection, query, offset, limit });
 }
 
-/** Renders one image holding thumbnails for `names`, laid out in a grid. */
-export async function renderIconSheet(names: string[], cell: number, columns: number, color: string): Promise<string> {
-  return toImageUrl(await invoke<ArrayBuffer>("icon_sheet", { names, cell, columns, color }));
+/**
+ * Renders one image holding thumbnails for `icons`, laid out in a grid.
+ * `color` is used for icons drawn in one color.
+ */
+export async function renderIconSheet(
+  icons: IconView[],
+  cell: number,
+  columns: number,
+  color: string,
+): Promise<string> {
+  const keys = icons.map((icon) => ({ collection: icon.collection, name: icon.name }));
+  return toImageUrl(await invoke<ArrayBuffer>("icon_sheet", { icons: keys, cell, columns, color }));
 }
 
 /** Opens the native file picker. Resolves to `null` when cancelled. */

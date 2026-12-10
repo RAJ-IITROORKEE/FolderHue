@@ -12,6 +12,9 @@ pub enum RenderError {
     #[error("the recipe uses an icon that is not available")]
     EmblemMissing,
 
+    #[error("choose an icon to use the icon-only style")]
+    IconRequired,
+
     #[error("the file is too large to import")]
     ImportTooLarge,
 
@@ -42,6 +45,7 @@ impl RenderError {
             Self::UnknownTemplate => "unknown_template",
             Self::UnsupportedSize => "unsupported_size",
             Self::EmblemMissing => "emblem_missing",
+            Self::IconRequired => "icon_required",
             Self::ImportTooLarge => "import_too_large",
             Self::UnsupportedFormat => "unsupported_format",
             Self::SvgRejected(_) => "svg_rejected",

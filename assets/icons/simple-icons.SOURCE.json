@@ -1,0 +1,13 @@
+{
+  "collection": "simple-icons",
+  "title": "Simple Icons",
+  "package": "simple-icons",
+  "version": "16.40.0",
+  "registry": "https://registry.npmjs.org/",
+  "upstream": "https://github.com/simple-icons/simple-icons",
+  "license": "CC0-1.0",
+  "icons": 3477,
+  "skipped": {},
+  "catalogSha256": "acd12fca4acde027c399f9467f3456317539b6315ff6437606335b4e80caf26f",
+  "modifications": "Path element extracted from each SVG; artwork unchanged. Brand colors taken from the package data."
+}

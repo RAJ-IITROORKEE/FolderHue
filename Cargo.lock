@@ -869,7 +869,7 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "foldrune"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foldrune-core",
  "foldrune-library",
@@ -884,7 +884,7 @@ dependencies = [
 
 [[package]]
 name = "foldrune-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -893,11 +893,11 @@ dependencies = [
 
 [[package]]
 name = "foldrune-library"
-version = "0.1.0"
+version = "0.2.0"
 
 [[package]]
 name = "foldrune-platform"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -907,7 +907,7 @@ dependencies = [
 
 [[package]]
 name = "foldrune-render"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "foldrune-core",
  "foldrune-library",

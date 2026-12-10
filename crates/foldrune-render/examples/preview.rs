@@ -7,12 +7,29 @@ use std::path::PathBuf;
 use std::time::Instant;
 
 use foldrune_core::{EmblemInput, EmblemSource, RecipeInput, StyleRecipe, SCHEMA_VERSION};
-use foldrune_render::{render_ico, render_icon_sheet, render_png, Artwork, TEMPLATE_IDS};
+use foldrune_render::{render_ico, render_icon_sheet, render_png, Artwork, ICON_ONLY};
 
-const SAMPLES: [(&str, &str, &str, &str); 3] = [
-    ("classic", "#10b981", "#047857", "star"),
-    ("sharp", "#3b82f6", "#1d4ed8", "code"),
-    ("pocket", "#f59e0b", "#b45309", "music"),
+/// template, folder color, tab color, collection, icon, icon size (permille)
+const SAMPLES: [(&str, &str, &str, &str, &str, u16); 5] = [
+    ("classic", "#047857", "#064e3b", "lucide", "star", 420),
+    ("sharp", "#1d4ed8", "#1e3a8a", "devicon", "python", 440),
+    (
+        "pocket",
+        "#b45309",
+        "#78350f",
+        "fluent-emoji",
+        "framed-picture",
+        440,
+    ),
+    (ICON_ONLY, "#000000", "#000000", "devicon", "blender", 920),
+    (
+        ICON_ONLY,
+        "#000000",
+        "#000000",
+        "simple-icons",
+        "autocad",
+        920,
+    ),
 ];
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -23,7 +40,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
     std::fs::create_dir_all(&output)?;
 
-    for (template_id, primary, accent, icon) in SAMPLES {
+    for (template_id, primary, accent, collection, icon, scale) in SAMPLES {
+        let found = foldrune_library::find(collection, icon).ok_or("sample icon exists")?;
+        let icon_only = template_id == ICON_ONLY;
+        let tint = found
+            .entry
+            .suggested_color
+            .filter(|_| icon_only)
+            .unwrap_or("#ffffff");
         let recipe = StyleRecipe::try_from(RecipeInput {
             schema_version: SCHEMA_VERSION,
             template_id: template_id.to_owned(),
@@ -31,55 +55,63 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             accent_color: accent.to_owned(),
             emblem: Some(EmblemInput {
                 source: EmblemSource::Library {
-                    collection: foldrune_library::LUCIDE.to_owned(),
+                    collection: collection.to_owned(),
                     name: icon.to_owned(),
                 },
-                color: "#ffffff".to_owned(),
+                color: tint.to_owned(),
                 x: 500,
-                y: 610,
-                scale: 420,
+                y: if icon_only { 500 } else { 610 },
+                scale,
             }),
         })?;
-        let emblem = recipe.emblem().ok_or("sample has an emblem")?;
-        let entry =
-            foldrune_library::find(foldrune_library::LUCIDE, icon).ok_or("sample icon exists")?;
-        let artwork = Artwork::from_stroke_icon(entry.body, emblem.color())?;
+        let svg = found.entry.to_svg(found.collection.style, tint);
+        let artwork = Artwork::from_svg(svg.as_bytes())?;
+        let label = format!("{template_id}-{icon}");
 
         for size in [256, 48, 16] {
             let started = Instant::now();
             let png = render_png(&recipe, Some(&artwork), size)?;
             println!(
-                "{template_id} {size}px png: {} bytes in {:?}",
+                "{label} {size}px png: {} bytes in {:?}",
                 png.len(),
                 started.elapsed()
             );
-            std::fs::write(output.join(format!("{template_id}-{size}.png")), png)?;
+            std::fs::write(output.join(format!("{label}-{size}.png")), png)?;
         }
         let started = Instant::now();
         let ico = render_ico(&recipe, Some(&artwork))?;
         println!(
-            "{template_id} ico: {} bytes in {:?}",
+            "{label} ico: {} bytes in {:?}",
             ico.len(),
             started.elapsed()
         );
-        std::fs::write(output.join(format!("{template_id}.ico")), ico)?;
+        std::fs::write(output.join(format!("{label}.ico")), ico)?;
     }
-    assert_eq!(TEMPLATE_IDS.len(), SAMPLES.len());
 
-    let color = foldrune_core::Rgb::parse_hex("#30363d")?;
-    let page = foldrune_library::search("", 0, 54);
-    let icons = page
-        .items
-        .iter()
-        .map(|entry| Artwork::from_stroke_icon(entry.body, color))
-        .collect::<Result<Vec<_>, _>>()?;
-    let started = Instant::now();
-    let sheet = render_icon_sheet(&icons, 80, 6)?;
-    println!(
-        "icon sheet (54 icons): {} bytes in {:?}",
-        sheet.len(),
-        started.elapsed()
-    );
-    std::fs::write(output.join("sheet.png"), sheet)?;
+    for (label, collection, query) in [
+        ("all-folder", None, "folder"),
+        ("devicon", Some("devicon"), ""),
+        ("emoji", Some("fluent-emoji"), ""),
+        ("brands-auto", Some("simple-icons"), "auto"),
+    ] {
+        let page = foldrune_library::search(collection, query, 0, 54);
+        let icons = page
+            .items
+            .iter()
+            .map(|icon| {
+                let svg = icon.entry.to_svg(icon.collection.style, "#d4d4d8");
+                Artwork::from_svg(svg.as_bytes())
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        let started = Instant::now();
+        let sheet = render_icon_sheet(&icons, 80, 6)?;
+        println!(
+            "sheet {label} ({} icons): {} bytes in {:?}",
+            icons.len(),
+            sheet.len(),
+            started.elapsed()
+        );
+        std::fs::write(output.join(format!("sheet-{label}.png")), sheet)?;
+    }
     Ok(())
 }

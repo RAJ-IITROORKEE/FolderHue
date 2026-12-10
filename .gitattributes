@@ -1,0 +1,2 @@
+# Icon catalogs are hashed in their SOURCE.json files; keep their bytes exact.
+assets/icons/* -text

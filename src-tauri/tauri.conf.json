@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "FoldRune",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "org.foldrune.app",
   "build": {
     "frontendDist": "../dist",
@@ -15,10 +15,12 @@
       {
         "label": "main",
         "title": "FoldRune",
-        "width": 980,
-        "height": 680,
-        "minWidth": 720,
-        "minHeight": 520
+        "width": 1040,
+        "height": 760,
+        "minWidth": 900,
+        "minHeight": 620,
+        "theme": "Dark",
+        "backgroundColor": "#09090b"
       }
     ],
     "security": {

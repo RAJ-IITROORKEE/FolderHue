@@ -1,0 +1,13 @@
+{
+  "collection": "fluent-emoji",
+  "title": "Fluent Emoji",
+  "package": "@iconify-json/fluent-emoji-flat",
+  "version": "1.2.6",
+  "registry": "https://registry.npmjs.org/",
+  "upstream": "https://github.com/microsoft/fluentui-emoji",
+  "license": "MIT",
+  "icons": 1075,
+  "skipped": {},
+  "catalogSha256": "d5eb218e9e3dafa5281d9540d2cd6ef6581f411a8a0a3971d41ca6f0f7385d59",
+  "modifications": "Flat style only; categories Objects, Activities, Travel & Places, Symbols, Animals & Nature, Food & Drink; taken from the Iconify packaging of the upstream artwork; artwork unchanged."
+}

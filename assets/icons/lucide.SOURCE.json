@@ -7,9 +7,11 @@
   "upstream": "https://github.com/lucide-icons/lucide",
   "license": "ISC",
   "icons": 2505,
-  "excluded": [
-    "apple"
-  ],
-  "catalogSha256": "0c99008477a10d436379d125d7ec9384846c313f4f30ba26ba1657de1e2f2cf4",
+  "skipped": {
+    "brand": [
+      "apple"
+    ]
+  },
+  "catalogSha256": "9f550a5f06e21cb31f090041f84317fadb9623ed08301c12e49c460da3fb703c",
   "modifications": "SVG wrapper removed and whitespace collapsed; artwork unchanged."
 }
